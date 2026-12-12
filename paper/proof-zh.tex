@@ -1,0 +1,1417 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,amsthm,booktabs,geometry,xcolor,fancyhdr,hyperref}
+\IfFontExistsTF{Songti SC}{\setCJKmainfont[ItalicFont={Songti SC}]{Songti SC}}{\setCJKmainfont[ItalicFont={FandolSong-Regular.otf}]{FandolSong-Regular.otf}}
+\IfFontExistsTF{Heiti SC}{\setCJKsansfont{Heiti SC}}{\setCJKsansfont{FandolHei-Regular.otf}}
+\IfFontExistsTF{Heiti SC}{\setCJKmonofont{Heiti SC}}{\setCJKmonofont{FandolHei-Regular.otf}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\geometry{top=25mm,bottom=23mm,left=25mm,right=25mm,headheight=16pt}
+\definecolor{navy}{HTML}{143E57}\definecolor{teal}{HTML}{09685F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdfauthor={甄喜亮、胡涵},pdfsubject={极值组合数学与 Lean 4 形式化证明},pdftitle={完全二叉树单调嵌入布尔格的一维上界}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{navy}组合数学\quad / \quad 布尔格的单调嵌入}\fancyhead[R]{\small\sffamily\color{navy}甄喜亮、胡涵\qquad 2026.12.13}
+\fancyfoot[L]{\footnotesize\sffamily\color{navy}极值组合数学\quad\textperiodcentered\quad 研究预印本}\fancyfoot[R]{\small\thepage}
+\newcounter{partindex}
+\newcommand{\titleline}[1]{\refstepcounter{partindex}\phantomsection\pdfbookmark[0]{#1}{part.\arabic{partindex}}\noindent{\Large\sffamily\bfseries\color{navy}#1}\par\medskip}
+\newcommand{\partitle}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}\newcommand{\Pp}{\mathbb P}
+\newcommand{\Om}{\mathcal A}\newcommand{\ind}{\mathbf 1}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}\linespread{1.15}\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Ent}{\mathcal H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\capcol}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\nh}{\widehat W}
+\newcommand{\g}{\gamma}
+\newcommand{\ph}{\Phi}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ave}{\operatorname{Avg}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bP}{\mathcal P}
+\newcommand{\subline}[1]{%
+  \par\ifdim\pagegoal<\maxdimen\ifdim\dimexpr\pagegoal-\pagetotal\relax<8\baselineskip\clearpage\fi\fi
+  \addvspace{1.15\baselineskip}\refstepcounter{partindex}\phantomsection
+  \pdfbookmark[1]{#1}{part.\arabic{partindex}}%
+  \noindent{\large\sffamily\bfseries\color{navy}#1}\par\nobreak\smallskip\nobreak}
+\newcommand{\pg}[2]{\subline{#1\quad #2}}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\act}{\mathcal G}
+\newcommand{\edges}{\mathcal E}
+\newcommand{\ev}{\mathcal V}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\LH}{\mathcal L}
+\newcommand{\real}{\mathbb R}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\seclab}[1]{\label{#1}}
+\newcommand{\arc}[2]{\hyperref[#1]{#2}}
+\newcommand{\up}{\uparrow}
+\newcommand{\fhead}[1]{\fancyhead[L]{\small\sffamily\color{navy}#1}}
+\newcommand{\traceentry}[2]{{\footnotesize\sffamily\color{teal}#1}\quad #2}
+
+
+\pdfbookmark[0]{题名与摘要}{title}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal}极值组合数学\qquad 形式化证明\quad / \quad 研究预印本\par}
+\vspace{9mm}
+{\LARGE\sffamily\bfseries\color{navy}完全二叉树单调嵌入布尔格的一维上界\par}
+\vspace{3mm}
+{\large A Sharp One-Coordinate Bound for Monotone Embeddings\\[2pt]of Complete Binary Trees in the Boolean Lattice\par}
+\vspace{5mm}
+{\large 甄喜亮\qquad 胡涵\par}
+\vspace{2mm}
+{\small 2026 年 12 月 13 日\par}
+\end{center}
+\vspace{4mm}
+\noindent{\color{teal}\rule{\linewidth}{.7pt}}\par
+\partitle{摘要}
+设 $D(d)$ 为将深度 $d$ 的完全二叉树单调嵌入布尔格所需的最小维数。沿每条边，子集须严格增大，但可以一次增加多个元素。由叶子的个数与重量得到下界 $N(d)$。我们证明对所有 $d\ge0$ 有
+\[
+   \boxed{\quad N(d)\le D(d)\le N(d)+1.\quad}
+\]
+深度 $14$ 说明常数 $1$ 不能减小。证明将子树限制、带扩展的有限树、分数匹配与依赖取整结合，利用非负乘积势控制过载，并对末层使用集合族的下影估计。有限证书由 Lean 内核核验。进一步得到 $D(d)/d$ 的极限位于 $(1.29381,1.29382)$。
+
+\partitle{关键词}
+布尔格；完全二叉树；单调嵌入；依赖取整；Kruskal--Katona 定理
+
+\bigskip
+\noindent{\sffamily\bfseries\color{teal}Abstract}\quad
+Let $D(d)$ be the least dimension of a Boolean lattice admitting an injective
+labelling of the complete binary tree of depth $d$ that increases strictly
+along every edge. The leaf count gives a lower bound $N(d)$. We prove
+$N(d)\le D(d)\le N(d)+1$ for every $d$. The additive constant is sharp
+at depth $14$. The proof combines subtree restriction, finite extension
+tables, dependent rounding and shadow estimates. We also determine the
+asymptotic ratio $D(d)/d$. The accompanying Lean~4 development includes
+kernel-checked certificates for the finite cases.
+
+\vfill
+\noindent{\small\color{navy}本文给出计算机辅助证明的数学推导与证书接口。文稿和软件在 AI 辅助下完成。主定理和补充极限证明已在 Lean 中通过，尚未经独立人类同行评审。\par}
+\smallskip
+\noindent{\footnotesize\color{navy}© 2026 甄喜亮、胡涵\quad 论文采用 \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0} 许可。代码许可见仓库根目录。\par}
+
+\clearpage\fhead{1\quad / \quad 问题与主要结果}
+\titleline{1\quad 问题与主要结果}\label{intro}
+记 $T_d=\bigcup_{i=0}^d\{0,1\}^i$，根为空串。每个 $|x|<d$ 的顶点有孩子 $x0$ 与 $x1$。记 $[n]=\{1,\ldots,n\}$，$D(d)$ 为存在单射
+\[
+ f:T_d\longrightarrow 2^{[n]},\qquad f(x)\subsetneq f(xb)\quad
+ (|x|<d,\ b\in\{0,1\})
+\]
+的最小 $n$。此处为弱保序嵌入 \cite{weak}。每条边保留原有的 $1$，并新增至少一个 $1$。无祖先关系的节点允许可比。把根的集合从所有标签同时删去可令根为空。给每层预留两个新坐标、依分支选一个，得到 $D(d)\le 2d$。
+
+\partitle{计数门槛}
+根至叶的每一步都严格增加集合大小，故叶标签至少有 $d$ 个元素。令
+\[
+ G(n,d)=\sum_{i=d}^n\binom ni,\qquad
+ N(d)=\min\{n\in\mathbb N:G(n,d)\ge2^d\}.
+\]
+$G(n,d)$ 在 $n<d$ 时为零。把标签取补集后，同一计数写成 $\sum_{i=0}^{n-d}\binom ni$。这与原题修订后的正文一致 \cite{mo}。
+
+\begin{theorem}\label{main}
+每个 $d\ge0$ 均满足 $N(d)\le D(d)\le N(d)+1$。最小的统一加法常数为 $1$。
+\end{theorem}
+\begin{proof}[下界与最优性的必要部分]
+不同叶子给出 $2^d$ 个不同标签，故 $N(d)\le D(d)$。计算得 $G(18,14)=4048$，$G(19,14)=16664$，所以 $N(14)=19$。从两条根边各取一个新增坐标。每个叶子都含二者之一；即使所取坐标相同，也可补到两个不同的坐标。于是 $19$ 维至多提供
+\[
+ G(19,14)-G(17,14)=16664-834=15830<2^{14}
+\]
+个合格标签。这排除 $19$ 维。下文的构造也给出 $D(14)\le20$。统一上界的证明在 \arc{conclude}{第 7 节} 合并。
+\end{proof}
+
+\begin{theorem}\label{rate}
+存在唯一的 $\alpha\in(1,2)$ 使
+$\alpha\log\alpha-(\alpha-1)\log(\alpha-1)=\log 2$。有 $1.29381<\alpha<1.29382$，且 $D(d)=\alpha d+O(\log d)$。
+\end{theorem}
+这里及下文 $\log$ 为自然对数。定理 \ref{main} 将最小维数限定在两个相邻整数中。逐个深度判定取哪一个，或要求像之间的汉明距离恰为一，属于不同的问题 \cite{oriented}。
+
+\clearpage\subline{1.1\quad 证明路线与阅读索引}
+\partitle{为什么只要验证某些深度}
+若 $T_{d+1}$ 嵌入 $n+1$ 维，则根的一侧子树中有一个所有标签共有的坐标。删除它并将其余坐标重新编号，得到 $T_d$ 在 $n$ 维中的嵌入。故
+\begin{equation}
+ D(d)+1\le D(d+1).\label{prune}
+\end{equation}
+若 $N(d+1)=N(d)+1$，从 $d+1$ 的上界可得 $d$ 的上界。称满足 $N(d+1)>N(d)+1$ 的 $d$ 为跳点。用帕斯卡恒等式
+\[
+ G(n+1,d+1)=2G(n,d)-\binom nd
+\]
+可得 $N(d)+1\le N(d+1)\le N(d)+2$。下界用 $G(n+1,d+1)\le2G(n,d)$，上界用
+$G(n+2,d+1)=G(n+1,d+1)+G(n+1,d)\ge2G(n,d)$。
+所以，在已知右端点的区间内，只需再处理跳点。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lll@{}}
+\toprule
+深度 & 核心论证 & 起始页\\
+\midrule
+$1$ 至 $56$ & \arc{small}{2\quad 显式标签、扩展表和坐标替换} & \pageref{small}\\
+$57$ 至 $286$ & \arc{partA1}{3\quad 匹配与乘积势，68 个跳点} & \pageref{partA1}\\
+$60,63$ & \arc{tau}{4\quad 双参数细化与末层平均} & \pageref{tau}\\
+$287$ 至 $499$ & \arc{batch}{5\quad 62 个跳点，每个检验八层} & \pageref{batch}\\
+$500$ 至 $12699$ & \arc{bands}{5.3\quad 四个区间的统一估计} & \pageref{bands}\\
+$d\ge12700$ & \arc{partC1}{6\quad 覆盖无穷区间的解析估计} & \pageref{partC1}\\
+全部深度 & \arc{conclude}{7\quad 合并与渐近常数} & \pageref{conclude}\\
+\bottomrule
+\end{tabular}
+\end{center}
+深度 $60,63$ 已含在 68 个跳点中。各区间的边界由 \texttt{Sweep}、\texttt{Coverage}、\texttt{Exhaustion} 和 \texttt{PeakCoverage} 以精确整数核验。
+
+\partitle{构造的主线}
+从可控的线性前缀出发，每个父节点向上邻分配两单位质量。若某些列过载，先截断，再用交替取整得到互不重复的孩子。势函数同时限制不足行数和妨碍配对的集合族。必要时沿增广路补齐。到叶层允许跳层，故最后一步可以利用所有严格超集。第 3 节的 A1 至 A15 编号标识这套局部论证，第 6 节的 C1 至 C8 标识统一估计。
+
+\clearpage\fhead{2\quad / \quad 小深度的显式构造}
+\titleline{2\quad 有限表与坐标替换}\label{small}
+\partitle{普通拼接}
+把深度 $a,b$ 的两棵树放在不相交的坐标块。在第一棵树的每个叶子后面接上第二棵树，保留该叶标签并在第二块使用对应后缀的标签。根可归一为空集。两个坐标块分别恢复前缀与后缀，给出
+$D(a+b)\le D(a)+D(b)$。
+
+\partitle{扩展表}
+一张 $(a,n)$ 表给出深度 $a$ 的单位步树，叶标签为 $x$，并为每片叶指定一个严格超集 $E(x)$。若每个扩展值至多有两个原像，可选比特 $b(x)$ 使 $x\mapsto(E(x),b(x))$ 单射。
+
+\begin{lemma}\label{compress}
+给定这样的表和正深度树 $T_s$ 的 $m$ 维嵌入，就有 $D(a+s-1)\le n+m-2$。
+\end{lemma}
+\begin{proof}
+先令后段树的根为空。两个不同的非空首层标签中可分别选出两个不同的坐标 $p_0,p_1$。把首层改为相应单元素集，其他非根标签不变。后代重量至少为二，故严格性与单射仍成立。
+
+在表的每片叶子 $x$ 后只接后段树的第 $b(x)$ 个分支，其首节点与 $x$ 认同。设后段标签为 $S$，它包含 $p_{b(x)}$。保留 $S\setminus\{p_0,p_1\}$ 作为后块；若 $S$ 含整对坐标，前块写 $E(x)$，否则写 $x$。当 $S$ 严格增大时，要么后块严格增大，要么前块由 $x$ 变成 $E(x)$。故每条边严格。
+
+前块重量为 $a$ 时可恢复 $x$ 和所选分支；大于 $a$ 时可知 $S$ 含整对坐标。两种情形均能先恢复 $S$。由后段树的全局单射恢复其顶点，就知道首位 $b(x)$，随后可由扩展值和该位恢复 $x$。表内较早顶点重量小于 $a$，不会与后段重合。
+\end{proof}
+
+\partitle{表的验证}
+\texttt{T16}、\texttt{T19} 分别核验 $(16,22)$ 和 $(19,26)$ 表。用二叉堆编号给出顶点标签和边上新增的坐标；每个标签都通过逆查恢复编号。叶子扩展值连同一比特也可逆查。每块含 1,024 个索引，两表分别有 128、1,024 块。编号零为占位，所有非零编号均受检。
+
+\clearpage\subline{2.1\quad 深度 1 至 56 的覆盖}
+引理 \ref{compress} 允许反复应用，因为它对后段树只有正深度的要求。记一次使用两张表的操作分别为 $S_{15}$ 和 $S_{18}$，得到
+\begin{equation}
+ D(s+15)\le D(s)+20,\qquad D(s+18)\le D(s)+24\qquad(s\ge1).
+\end{equation}
+深度 $1$ 至 $13$ 的直接标签或组合构造由 \texttt{Small}、\texttt{Extra13} 和 \texttt{Range} 核验。例如深度 $7$ 的十维表拼接两次，给出深度 $14$ 的二十维上界，与前面的排除论证合起来得到 $D(14)=20$。
+
+\partitle{迭代}
+取下列 15 个基础上界，记为 $b_s$。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}c|rrrrrrrrrrrrrrr@{}}
+\toprule
+$s$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+$b_s$&2&3&5&6&8&9&10&12&13&14&16&17&18&20&21\\
+\bottomrule
+\end{tabular}
+\end{center}
+对 $d=s+15q$，$1\le s\le15$，有 $D(d)\le b_s+20q$。在 $1\le d\le49$ 中直接比较此值和 $N(d)+1$。下表列出最后几次要用的路径；实际比较由 \texttt{T16Range.through49} 和 \texttt{T19Core.through58} 给出。
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule
+深度 & 构造 & 维数上界\\
+\midrule
+50 & $2\to17\to32\to50$ & $3+20+20+24=67$\\
+53 & $2\to17\to35\to53$ & $3+20+24+24=71$\\
+56 & $2\to20\to38\to56$ & $3+24+24+24=75$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$51,52,54,55$ 的上界分别由 $36,37,39,40$ 的构造再施一次 $S_{15}$ 给出。深度 $50,53,56$ 的表中数值分别是 $N(d)+1$，此处仅用其上界。
+
+\partitle{可复核性}
+扩展标记不占新坐标。表内所有掩码和逆查信息都写在 Lean 源码中。检查一片叶子只需取出对应字段，核对包含与逆像等式；\texttt{BlockSound} 将这些有限检查提升为关于全部顶点的命题。\texttt{RootPair.compress} 负责把表的性质接入引理 \ref{compress}。
+
+\clearpage\fhead{3\quad / \quad 分层匹配、补配与乘积势}
+\titleline{3\quad 分层匹配、补配与乘积势}
+\pg{A1}{前缀编码与平滑计数}\label{partA1}
+在判据 A 中，取 $n=N(d)+1,\ h=d-1,\ p=h/n,\ K=G(n,d)/\binom nd$。前缀深度为 $j<h$，要求 $2j\le n$，$L$ 为正整数，$\delta$ 为正有理数。将前 $j$ 层分别放在互不相交的坐标组里。组长 $b_i=2^{q_i}\le2^i$。先令每组长为二，按组长从小到大、同长按层号从小到大，选择尚可翻倍的第一组翻倍。总长将超过 $n$ 时停止。
+
+\partitle{首个分歧}
+取组内编号空间为 $\mathbb F_2^{q_i}$。第 $i$ 层的编号用输入的前 $i$ 个分支位线性组合而成，最后 $q_i$ 位的系数为一组标准基，较早各位的系数在该空间内独立均匀选取，各层也独立。第 $i$ 步加入该编号的坐标。首个分歧处必有不同编号，故各层都是单射。输入加固定向量在每个坐标组内诱导平移，这些平移在第 $j$ 层标签族 $\F_j$ 上传递。
+
+对与全零串在第 $s$ 位首次分歧的串，第 $i>s$ 层与全零串编号相同的概率为
+\[
+ r_{is}=\begin{cases}
+ 0&i-s<q_i,\\
+ 1/b_i&i-s\ge q_i.
+ \end{cases}
+\]
+第一种情况下，早于第 $s$ 位的输入全为零，近期输入非零。第二种情况下第 $s$ 位的系数是独立均匀项。对于这条固定的串，各层的相同事件独立。因此与全零路径在 $a$ 组有不同编号的路径数的期望 $w_a$ 满足
+\begin{equation}
+ \sum_{a=0}^j w_a z^a=1+\sum_{s=1}^j 2^{j-s}z
+ \prod_{i=s+1}^j\big(r_{is}+(1-r_{is})z\big).\label{dist}
+\end{equation}
+
+\partitle{平滑}
+令 $M=(2p)^j,\ c_k=1/\binom{L+k}k$。对任意 $T\subseteq[n]$ 定义
+\[
+ W(T)=\frac{\#\{A_0\in\F_j:A_0\subseteq T\}}{M},
+ \qquad \nh(T)=\frac1M\sum_{A_0\in\F_j}c_{|A_0\setminus T|},
+ \qquad X(T)=\delta+\nh(T).
+\]
+令 $w(T)=1/X(T)$，$H(A)=\E_{T\supseteq A,\,|T|=h} w(T)$，取均匀超集。此时 $W\le\nh$，由包含关系的单调性，
+\begin{equation}
+ M W(B) H(B)\le M(1-\delta H(B))\qquad (|B|\le h).\label{pay}
+\end{equation}
+这是因为 $X(T)\ge\delta+W(B)$。式 \eqref{pay} 保留了右侧随权重变化的因子。
+
+\pg{A2}{初始均值与转移概率}\label{partA2}
+\partitle{选取线性映射}
+在均匀 $h$ 元集 $T$ 包含全零标签 $A_0$ 的条件下，一条与之有 $a$ 个不同坐标的路径，未出现的坐标数服从超几何分布。对映射再取平均得到
+\[
+ F=\delta+\frac1M\sum_a w_a\sum_{k=0}^a
+ \frac{\binom{h-j}{a-k}\binom{n-h}k}{\binom{n-j}a}\,c_k .
+\]
+可固定映射使 $\E[X(T)\mid A_0\subseteq T]\le F$，由传递性对所有初始标签同时成立。下面统一用这一选择。由此得到
+\begin{equation}
+ H(A_0)^{-1}\le F,\qquad
+ \frac1{\delta H(A)}\le \alpha_s:=
+ \min\left(1+\frac{p^{-j}}{\delta},
+ \frac F\delta\frac{\binom{n-j}s}{\binom{h-j}s}\right).\label{init}
+\end{equation}
+这里 $A\supseteq A_0,\ |A|=j+s$。第一项由 Jensen 不等式得到。再条件于包含 $A$，期望至多除以该事件的概率 $\binom{h-j}s/\binom{n-j}s$。另一上界来自 $\nh\le p^{-j}$。记 $R_0=MF$。置 $\eta(A)=\delta^{-1}\E[\nh(T)\mid T\supseteq A]$，有 $1+\eta(A_0)\le F/\delta$。
+
+\partitle{单步转移}
+对直接上邻 $B=A\cup\{x\}$，$|A|=i<h$，定义
+\[
+ P_i(A,B)=\frac{H(B)}{(n-i)H(A)},\qquad
+ \lambda=\frac{L(n-h)}{n-h+L},\qquad C_i=\frac{n-i}{n-i-\lambda}.
+\]
+其他转移取零。均匀 $h$ 元超集可先选一个均匀上邻再均匀补齐，所以行和为一。以下证明 $H(B)/H(A)\le C_i$。
+
+由 $k(c_{k-1}-c_k)=Lc_k$，对 $h$ 元集 $T$ 有
+\[
+ \sum_{y\notin T}\big(X(T\cup\{y\})-X(T)\big)
+ =L(\nh(T)-W(T))\le LX(T).
+\]
+从 $B$ 的均匀 $h$ 元超集 $T$ 出发，以概率 $(h-i)/(n-i)$ 保留，否则去掉 $x$ 并从 $[n]\setminus T$ 均匀补一个元素 $y$。结果为 $A$ 的均匀 $h$ 元超集。补充时的权重至少为 $1/X(T\cup\{y\})$。先对 $y$ 用倒数的凸性，平均至少为 $w(T)/(1+L/(n-h))$。合并两分支即有 $H(A)\ge (1-\lambda/(n-i))H(B)$。
+
+\partitle{终点限制}
+若 $A\subseteq E,\ |E|=u\le h$，且 $A$ 包含初始标签，则
+\begin{equation}
+ \frac{H(E)}{H(A)}\le
+ \min\left\{\prod_{r=i}^{u-1}C_r,\ z_E\alpha_{i-j}\right\},
+ \qquad z_E=\delta H(E)\in(0,1].\label{ratio}
+\end{equation}
+第一项沿任意路径连乘，第二项使用式 \eqref{init}。
+
+\pg{A3}{逐项上界为何必要}\label{partA3}
+\partitle{整行与单项}
+对于 A10 的内类匹配目标，取最后一步 $v=1$。整行的线性权重之和至多为 $2\gamma_i$。若对单个终点权重 $q_i$ 和终点数上界 $N$ 直接声称 $Nq_i\le2\gamma_i$，就隐含地假设了各个终点的权重足够均匀。下面的深度 70 实例说明该推断不成立。
+
+\partitle{具体实例}
+取 $d=70,n=93,h=69,j=12,L=9,\delta=.587$，各组长为 $2,4$ 以及十个 $8$。令 $A$ 在第 3、6、9 组中各只含编号零，在其余九组取满，再取三个未分配坐标。于是 $|A|=68$，包含全零路径。可新增的 25 个坐标中有 4 个尚未分配。对任意 A1 允许的线性前缀，三个所选组的编号构成满秩的九位投影。其主元块依次来自输入位 $1$ 至 $3$、$4$ 至 $6$、$7$ 至 $9$，构成块下三角矩阵。
+
+给 $A$ 增加一个未分配坐标，或增加上述三组中某个非零编号，分别得到两类 $69$ 元集。按各路径的缺失坐标数计数，得到多项式
+\[
+ P_0(z)=8(1+7z)^3,\qquad P_1(z)=8(2+6z)(1+7z)^2.
+\]
+令 $w_b=(\delta+M^{-1}\sum_k c_k[z^k]P_b(z))^{-1}$。从四个未分配坐标中任选两个，分别添加到 $A$ 得中心 $C$ 及终点 $B'$。此时 $N=24$，而
+\[
+ \frac{Nq_{68}(A,B')}{2\gamma_{68}}
+ =\frac{24w_0}{4w_0+21w_1}
+ =\frac{637944541387612069965456}{582234494609120503266875}>1.
+\]
+全行可行终点的总比值却是 $(3w_0+21w_1)/(4w_0+21w_1)<1$。这说明整行上界可以成立，同时逐项比较失败。
+
+\partitle{修正}
+本证明采用 A12 的逐项上界，在内类的最后一步仍保留 $H(E)/H(A)$ 的控制。实际算术验证见 \texttt{Counterexample.triangular\_failure}。反例针对的是过强的中间估计。
+
+\pg{A4}{额外指定坐标时的权重增长}\label{partA4}
+固定 $A_0$ 并平移到全零路径。设 $A=A_0\cup S$，$|S|=s$，$A_0\cap S=\varnothing$。置
+\[
+ \xi_s=\frac{\binom{n-j}s}{\binom{h-j}s},\qquad
+ D_s=\min\left\{\frac{(n/h)^j}{\delta},\left(\frac F\delta-1\right)\frac{1+\xi_s}2\right\}.
+\]
+本节证明 $\eta(A)\le D_s$。第一项由 $\nh\le2^j/M$ 得到。对路径 $u$，令 $X_u$ 是它的初始标签，$a(u)$ 是与全零路径编号不同的组数。记
+\[
+ f(u)=\E[c_{|X_u\setminus T|}\mid A_0].
+\]
+
+\partitle{线性子空间混合}
+对 $0\le k\le j$，有
+\[
+ c_k=\int_0^1 t^k L(1-t)^{L-1}\,\dd t.
+\]
+在 $[n]\setminus A_0$ 中为 $j$ 个组各指定一个互异的辅助坐标，可能性来自 $2j\le n$。均匀选 $T\supseteq A_0$，独立地按上述密度取 $t$。对辅助坐标未入 $T$ 的组，各以概率 $1-t$ 独立作标记。路径 $u$ 在所有已标记的组中都具有零编号的概率恰为 $f(u)$。这是因为 $a(u)$ 个不同编号的实际坐标与对应辅助坐标具有相同的缺失数分布。
+
+给定作标记的组，满足要求的输入构成线性子空间。对任一坐标 $x\notin A_0$，若它属于某个组，它代表该组的非零编号。在上述子空间内，该值或者取不到，或者每个可取值的原像等大且还有零值可取。未分配的坐标不会出现。因此
+\[
+ \sum_{u:x\in X_u}f(u)\le\frac12\sum_u f(u).
+\]
+
+\partitle{额外指定坐标}
+设 $b=|S\cap X_u|$。先要求 $T$ 包含这 $b$ 个坐标，条件平均至多增至 $\xi_b f(u)$，因为条件事件的概率是 $1/\xi_b$。再要求包含其余 $s-b$ 个坐标不会增大平均值。这些坐标都不在 $X_u$ 中，逐一强制加入时可以从未固定的已选坐标中随机删除一个保持均匀，缺失数不会减少。
+
+$\xi_{b+1}/\xi_b=(n-j-b)/(h-j-b)$ 随 $b$ 增大且至少为一，故 $\xi_b$ 离散凸。若 $s>0$，则 $\xi_b\le1+(\xi_s-1)b/s$。按 $f(u)$ 加权后，$b$ 的平均至多为 $s/2$，从而 $\eta(A)\le(1+\xi_s)\eta(A_0)/2$。当 $s=0$ 直接成立。\done
+
+\pg{A5}{分数分配与交替取整}\label{partA5}
+对于 $j\le i\le h$，用 $\F_i$ 表示实际占用的全部标签，$\act_i\subseteq\F_i$ 表示参加概率估计的标签。以下称后者为指定部分，初始 $\act_j=\F_j$。余下的标记只需记住数量上界 $e_i\ge|\F_i\setminus\act_i|$。所有标签均含至少一个初始标签，且大小为 $i$。
+
+\partitle{中间层}
+固定层 $j\le t<h$，写 $g=n-t$。行是 $\act_t$ 中的 $A$，列是大小 $t+1$ 的集合 $S$，只有 $A\subset S$ 才允许分配。记
+\[
+ X_t(S)=\#\{A\in\act_t:A\subset S\},\qquad
+ Y_t(S)=\sum_{A\in\act_t,\ A\subset S}H(S)/H(A).
+\]
+选取 $0\le r=r_t<g-\lambda$，令
+\[
+ \gamma_t=\frac{g-\lambda}{g-\lambda-r},\qquad
+ A_t=\frac{g}{2\gamma_t},\qquad
+ p_{A,S}=2\gamma_t P_t(A,S)\min\{1,A_t/Y_t(S)\}.
+\]
+零列保持为零。列和至多一。若一行的和小于二，称它为不足行。先放下这些行，其他各行单独按比例减至和为二。对保留行有逐边上界 $2\gamma_t P_t$。
+
+\partitle{自动可行}
+在首个受检层 $t_0$ 之前，取 $r_t=0$。若 $2(t+1)\le g-\lambda$，则 $Y_t(S)\le(t+1)C_t\le g/2$，无需截断。$t=j$ 时只要 $g-\lambda\ge4$ 即可，因为前缀在各组恰选一个元素，$j+1$ 元集至多容纳两个初始标签。程序核验这些范围。
+
+\partitle{取整引理}这一方法与依赖取整 \cite{rounding} 有关。
+任给非负边权，行和为二，列和为 $y_S\le1$，可随机取整为每行选两个、每列至多选一个，列占用指标 $I_S$ 满足对所有 $z_S\ge0$
+\begin{equation}
+ \E\prod_S(1+z_S I_S)\le\prod_S(1+z_S y_S).\label{around}
+\end{equation}
+只看分数边。有圈则沿简单偶圈交替加减同一变量。否则取树分量的两片叶子之间的路径，同样交替加减。因行和为整数，两端必为列。随机取可行区间两个端点，使变量均值为零。路径端点各只有一条分数边，列和不会越界。至多两列的列和作相反变化，故右端乘积关于变量是凹函数。每次至少一条边成为整数，迭代条件期望即得。初始为零的边始终为零。
+
+\pg{A6}{如何计算不足行的数量}\label{partA6}
+在受检中间层 $t$ 置
+\[
+ R=\lceil g-\lambda\rceil,\qquad
+ d_S=\max(0,1-A_t/Y_t(S))
+\]
+并约定零列的 $d_S=0$。对任意不足行 $A$，有
+\[
+ \sum_{S\supset A}(g-\lambda)P_t(A,S)d_S>r.
+\]
+这里求和只取直接上邻。这是将行和小于二改写后所得。各系数在 $[0,1]$ 内且总和 $g-\lambda$，所以最大的 $R$ 个 $d_S$ 的和也严格大于 $r$。在这些项中恰有 $q$ 项为正，则 $r<q\le R$，且相应 $q$ 列负载的平均值严格大于 $A_t q/(q-r)$。最后一步由倒数和不等式推出。
+
+\partitle{目标族}
+选整数 $1+\lfloor r\rfloor\le l_*\le g$，对 $l=\lfloor r\rfloor+1,\ldots,l_*$ 分别建立一族目标，$l_*\le g$。取
+\[
+ T_l=A_t\frac{a_l}{a_l-r},\qquad
+ a_l=\begin{cases}l&l<l_*,\\ \max(l_*,R)&l=l_* .\end{cases}
+\]
+若 $q<l_*$，就检验这 $q$ 列。否则取其中最高的 $l_*$ 列，因 $x/(x-r)$ 不增，其平均仍严格超过 $T_{l_*}$。每个不足行都产生以下至少一个见证。
+
+\begin{itemize}
+\item $l=1$ 时对每列 $S$ 置 $F_t(A)=\ind_{\{A\subset S\}}$，$c=1$，
+$B=1+\lfloor T_1/C_t\rfloor$。因 $Y_t\le C_t X_t$，见证满足 $\sum_{A\in\act_t}F_t(A)\ge B$。同一列至多见证 $t+1$ 行。目标数为 $\binom n{t+1}$。
+\item $l\ge2$ 时指定 $t$ 元中心 $C$ 和它的 $l$ 个上邻。若 $A\ne C$ 且 $A$ 包含于这些列之一 $S$，令 $F_t(A)=H(S)/H(A)$，否则为零。两列唯一共享的 $t$ 元子集是 $C$。因去掉 $C$ 损失至多 $lC_t$，可取 $c=C_t$，$B=l(T_l-C_t)$。见证满足 $\sum F_t>B$，只归属于自己的中心。目标数为 $\binom nt\binom gl$。
+\end{itemize}
+两类均有 $0\le F_t\le c$。即使中心目前尚未出现，也预先为它设置目标。若预算只容许零个不足行，排除所有见证即可。一般情形会把见证总数转换成不足行总数。
+
+\pg{A7}{匹配失败需要多大的子族}\label{partA7}
+本节只用 Hall 婚配定理和整数组合数形式的 Kruskal--Katona 定理 \cite{shadows}。后者指出，同层中把族换成同样大小的余字典序初段不会增大任何迭代下影，而且初段的下影仍是初段。集合大小相同时，两个不同集合中含有对称差的最大元素者居后。
+
+\partitle{用整数选择规模}
+每个 $A\in\F_t$ 要匹配两个不同后继，且全层后继互异。$t<h$ 只允许直接上邻，$t=h$ 允许任意严格超集。将每个左顶点复制两份，若不能全部匹配，存在非空 $\mathcal U\subseteq\F_t$，其允许后继数 $r'$ 小于 $2|\mathcal U|$。Hall 见证中只出现一份的左顶点可补入另一份而不改变邻域。
+
+令 $g=n-t\ge2$，取 $\mathcal U$ 中各集合的补集得 $g$ 元族 $\mathcal V$，其直接下影 $\mathcal S$ 的大小为 $s$。取最小的 $x\in[g,n]$ 使 $s\le\binom x{g-1}$。则 $s\ge\binom{x-1}{g-1}$，其中 $x=g$ 时用 $s\ge1$。
+
+\partitle{两次压缩}
+把 $\mathcal V$ 换成等大初段，其下影至多有 $s$ 个元素，所以包含于 $[x]$ 的全部 $(g-1)$ 元子集族。由于 $g\ge2$，初段的每个点都出现在它的下影里，故初段也只用 $[x]$。双计数得到 $g|\mathcal U|\le(x-g+1)s$。
+
+另把 $\mathcal S$ 换成等大初段，它也只用 $[x]$。记 $s_k$ 为原 $\mathcal S$ 所覆盖的不同 $k$ 元子集数。因初段的对应数至多为 $s_k$，计数包含对得
+\[
+ s\binom{g-1}k\le s_k\binom{x-k}{g-1-k},
+ \qquad s\binom xk\le s_k\binom x{g-1}\qquad(0\le k<g).
+\]
+令 $\kappa_x=1$ 当 $t<h$，末层取 $\kappa_x=\sum_{k=0}^{g-1}\binom xk/\binom x{g-1}$。中间层 $r'=s$，末层 $r'=\sum_k s_k$，故
+\[
+ s\kappa_x\le r'<2|\mathcal U|\le 2s(x-g+1)/g .
+\]
+因此只需考虑下列条件同时成立的整数 $g\le x\le n$，
+\begin{equation}
+ g\kappa_x<2(x-g+1),\qquad
+ L_x:=\tfrac12\kappa_x\binom{x-1}{g-1}<2^t.\label{eligible}
+\end{equation}
+第二式来自 $L_x\le s\kappa_x/2<|\mathcal U|\le2^t$。这个证明对应 Lean 的 \texttt{Colex}、\texttt{LowerShadow}、\texttt{ShadowBridge} 和 \texttt{Hall} 模块。
+
+\pg{A8}{对所有中心求和及补全匹配}\label{partA8}
+假设已有 $|\F_t\setminus\act_t|\le e_t$。对式 \eqref{eligible} 的每个候选整数检查 $L_x-e_t\ge1$，并置
+\[
+ B_x=\tfrac12 g^2\kappa_x(1-e_t/L_x)-g.
+\]
+设 A7 的匹配失败，令 $\mathcal U'=\mathcal U\cap\act_t$。于是 $|\mathcal U'|>L_x-e_t$ 且 $|\mathcal U'|/s>\frac12\kappa_x(1-e_t/L_x)$。对每个 $t$ 元中心 $C$ 定义
+\[
+ Z_C=\#\{B'\in\act_t:|B'\setminus C|=1\}.
+\]
+在 $s$ 个直接上邻中，记 $m_S$ 为 $\mathcal U'$ 中包含于 $S$ 的标签数。每个标签出现 $g$ 次，两个不同标签至多共同出现一次。故
+\[
+ \sum_{C\in\mathcal U'} Z_C\ge \sum_S m_S(m_S-1)
+ \ge \frac{g^2|\mathcal U'|^2}{s}-g|\mathcal U'|>B_x|\mathcal U'|.
+\]
+由凸性，对任意 $U>0$，失败蕴含
+\begin{equation}
+ \sum_{|C|=t}(1+U)^{Z_C}\ge
+ \min_{x\text{ 满足 }\eqref{eligible}}(L_x-e_t)(1+U)^{B_x}
+ =:\exp(\Lambda_t).\label{hall}
+\end{equation}
+因此可用一族目标共同检验匹配。这里每个中心的信号是 $F_t(B')=\ind_{\{|B'\setminus C|=1\}}$，$c=1$，目标数为 $\binom nt$。\textbf{只需排除总和达到阈值}，无须逐一排除每个中心的高负载。
+
+\partitle{补配}
+在末层之前的一段连续层（允许为空）上同时使用 A6 和式 \eqref{hall}，给定整数 $\beta_t\ge1$，保证不足行数小于 $\beta_t$。先对 $\act_t$ 的充足行按 A5 取整，取整占用的全部列构成 $\act_{t+1}$。式 \eqref{hall} 所排除的失败针对整个 $\F_t$。既然存在使全部父节点副本饱和的匹配，就能从当前的部分匹配出发，反复沿增广路翻转直到饱和。每次翻转保留此前所有已被匹配的右顶点，新增一个右顶点。故可取
+\[
+ e_{t+1}=2(e_t+\beta_t-1).
+\]
+具体地，在部分匹配与饱和匹配的对称差中，从尚未配对的左顶点出发，交替路必定结束于未被部分匹配占用的右顶点。即使配对改变，$\act_{t+1}$ 仍是实际标签的子集。后续取整只依赖标签集合。在这段之前置 $e_t=0,\beta_t=1$，只用 A6 而不需补配。在 $t=h$ 只用式 \eqref{hall}，直接匹配全部叶子。
+
+\pg{A9}{将匹配与不足行纳入同一个势}\label{partA9}
+每个目标的到期层为 $t$，取指定的 $U>0$，置 $V_t=UF_t$。赋予它一个正的除数 $D$。在 $i\le t$ 时定义
+\[
+ Q_i=\frac1D\prod_{A\in\act_i}(1+V_i(A)).
+\]
+各目标的 $V_i$ 可不同。它们只在包含初始标签的 $i$ 元集上需要定义。不存在有效路径时取零。到期除数按如下方式设定。
+
+\partitle{见证的除数}
+对 A6 取
+\[
+ D=\frac{\beta_t}{a}(1+Uc)^{B/c},\qquad
+ a=\begin{cases}t+1&l=1\text{ 且 } \beta_t>1,\\ 1&\text{其他情形}.\end{cases}
+\]
+若为见证，因 $\log(1+Ux)$ 在 $[0,c]$ 上凹，$Q_t\ge a/\beta_t$。当 $\beta_t>1$，把每个不足行指给它的一个见证，单列可接收至多 $t+1$ 行，列组至多一行。如果不足行数至少为 $\beta_t$，见证势之和至少为一。$\beta_t=1$ 时只要出现一个见证，势就至少为一。对 A8 的每个中心取相同的 $D=\exp(\Lambda_t)$，故匹配失败也使到期势之和至少为一。
+
+\partitle{归纳}
+假定初始总势小于一。在当前层，这保证所有到期要求成立。去掉到期目标，对余下目标应用式 \eqref{around}。若能对每个 $i<t$ 保证
+\begin{equation}
+ 1+V_i(A)\ \ge\ \prod_{S\supset A,\ |S|=i+1}\big(1+2\gamma_iP_i(A,S)V_{i+1}(S)\big),\label{row}
+\end{equation}
+则下一层总势的条件期望不增。事实上，先用式 \eqref{around}，再对各列使用 $1+\sum a_j\le\prod(1+a_j)$（$a_j\ge0$），按行重排便得到式 \eqref{row}。放下的不足行没有边，只会减小这个上界。因此存在一次整数选择使余下的总势小于一。增广只影响追加标签与父子配对，势只取决于追加之前的指定部分。
+
+$i=j$ 时可以把各行右端乘起来直接估计其对数，无需逐项定义 $V_j$。归纳从 $\act_j=\F_j$ 开始，到 $h$ 层完成最后的匹配。各行得到的孩子可任意指定左右次序。
+
+
+\pg{A10}{从行乘积到有限分支递推}\label{partA10}
+将式 \eqref{row} 中的行乘积用算术几何平均不等式上界。若至多有 $k$ 个有效因子，补入若干个一，得到
+\[
+ \prod_S(1+2\gamma_i P_i(A,S)V_{i+1}(S))
+ \le\left(1+\frac{\sum_S2\gamma_iP_i(A,S)V_{i+1}(S)}k\right)^k .
+\]
+对列组与匹配目标，中心是 $t$ 元集 $C$。有效终点均恰好含有一个在 $C$ 外的元素。起点若含两个或更多外部元素，其贡献为零。
+\partitle{两个不同的计数}
+令 $v=t-i$，列组大小为 $l$，匹配目标约定 $l=n-t$。单列目标要求终点为指定列的 $t$ 元子集。列组和匹配目标要求终点在中心 $C$ 外恰有一个坐标。已含外部坐标时称外类，尚未含时称内类。下表中 $N$ 是终点个数上界，$k$ 是能通向终点的第一步数上界。
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule
+情形 & $N$ & $k$\\
+\midrule
+单列或外类 & $v+1$ & $v+1$\\
+内类 & $lv$ & $v+l$\\
+\bottomrule
+\end{tabular}
+\end{center}
+内类每个终点需要一个外部坐标，并从中心还缺少的 $v$ 个元素中舍去一个。第一步只能选择这 $v$ 个元素之一或 $l$ 个外部坐标之一。
+
+\partitle{新递推}
+令 $\Psi_k(x,m)=((1+mx/k)^k-1)/m$，在 $m=0$ 处取 $x$。若行和中的各项按终点合并为 $q_B x_B$，则由凸性补零至 $N$ 项得到
+\[
+ \left(1+\frac{\sum_B q_B x_B}{k}\right)^k-1
+ \le \sum_B q_B\Psi_k(x_B,Nq_B).
+\]
+此函数是两变量的非负系数多项式。初始层 $i=j$ 仍用 $1+x\le\exp(x)$ 直接估计乘积的对数。
+
+\pg{A11}{对下一步的条件权重取平均}\label{partA11}
+设 $j\le i=|A|<t$，$A$ 包含某个初始标签。记 $s=i-j$，$u=\eta(A)/D_s\in[0,1]$。对任意 $r\ge1$ 个不同的备选新坐标构成的集合 $R\subseteq[n]\setminus A$，有
+\begin{equation}
+ \frac1r\sum_{y\in R}\eta(A\cup\{y\})\le
+ \left(1+\frac{\min(j,r)(n-h)}{r(h-i)}\right)\eta(A).\label{av}
+\end{equation}
+证明时逐条考虑初始路径的标签 $X$。若 $y\notin X$，强制包含 $y$ 不会增大该路径的贡献，理由同 A4。若 $y\in X$，则贡献至多乘上 $(n-i)/(h-i)$。后一种情况至多发生 $\min(j,r)$ 次，求和得到式 \eqref{av}。
+
+\partitle{用两个端点表示上界}
+若下一层的一个系数由不减仿射函数 $P(u')=P_0+(P_1-P_0)u'$ 控制，$u'=\eta(A\cup\{y\})/D_{s+1}$，令
+\[
+ \rho_i(r)=\min\left(1,\frac{D_s}{D_{s+1}}
+ \left(1+\frac{\min(j,r)(n-h)}{r(h-i)}\right)\right).
+\]
+当 $\rho_i(r)<1$ 时，系数对 $r$ 种选择的平均至多为 $P(\rho_i(r)u)$。当 $\rho_i(r)=1$ 时，式 \eqref{av} 可能给出大于 $u$ 的界，统一使用常数 $P_1$。记此二选一的函数为 $\mathcal L_{i,r}P$。这个区分也用于向外舍入后恰好达到一的情形。
+
+\partitle{下一个系数}
+固定一个有效终点 $B'$ 和一个权重区间。下一层外类、内类的系数分别由 $a_{i+1}$ 和 $b_{i+1}$ 两个仿射函数控制。在固定终点的线性路径和中，从外类到 $B'$ 的第一步有 $v$ 种等权选择。从内类到 $B'$ 时，第一步有一种选择立即成为外类，其他 $v-1$ 种保持内类。对前者直接用上端点。因此第一步平均系数分别由
+\[
+ x_{\rm out}=\mathcal L_{i,v}a_{i+1},\qquad
+ x_{\rm in}=\frac{a_{i+1}(1)+(v-1)\mathcal L_{i,v-1}b_{i+1}}v
+\]
+控制。$v=1$ 时去掉第二式分子中的第二项。单列仅用外类。等权来自 A12 的线性权重相消，实际取整不要求等概率。这里的 $r$ 是固定终点后第一步的选择数，和 A10 合并所有终点后的 $k$ 有区别。
+
+\pg{A12}{两端点递推与归纳验证}\label{partA12}
+记 $\Gamma_i=\prod_{r=i}^{t-1}\gamma_r$。给定 $A\subseteq B'$，$|A|=i,|B'|=t$。从 $A$ 到有效终点 $B'$ 的全部路径的线性权重为
+\[
+ q_i(A,B')=\frac{2^v\Gamma_i}{\binom{n-i}v}\frac{H(E)}{H(A)}.
+\]
+单列及匹配时 $E=B'$，列组时 $E$ 是含 $B'$ 的唯一指定列。沿途 $H$ 比值相消。列组目标在终点已有因子 $H(E)/H(B')$。从 $A$ 到 $B'$ 的 $v!$ 种补入次序等权。给定第一步后，在 $v$ 种选择中每一种对应 $(v-1)!$ 种次序。
+
+用有限个闭区间覆盖 $0<z_E\le1$，为每个端点 $E$ 固定一段 $[z_-,z_+]$。区间长度可以不同。若边界属于两段，任选一段并沿整条路径保持不变。在目标层取 $a_t=b_t=U$，故 $V_t=UF_t$。对 $j<i<t$，已知下一层的仿射上界后，由 A11 得到 $x_{\rm out},x_{\rm in}$。
+
+\partitle{选择对权重比的一个上界}
+对 $s=i-j$ 和 $u=\eta(A)/D_s$，由沿途比值界和 Jensen 不等式分别有
+\[
+ \frac{H(E)}{H(A)}\le\prod_{r=i}^{|E|-1}C_r,\qquad
+ \frac{H(E)}{H(A)}\le z_+(1+D_su).
+\]
+对每个区间和层，在 $u=1$ 处比较，取较小者对应的\emph{整条}仿射函数 $R(u)$。两者各自都有效，任何一条均可。对 A10 表中的 $N,k$，令
+\[
+ m(u)=\frac{N2^v\Gamma_i}{\binom{n-i}v}\,R(u),\qquad
+ P(0)=\Psi_k(x(0),m(0)),\quad P(1)=\Psi_k(x(1),m(1)).
+\]
+用两端点的连线作为 $a_i$ 或 $b_i$。这是上界，因为 $\Psi_k$ 的各项非负，而 $x,m$ 均是不减、非负的仿射函数，代入后关于 $u$ 的多项式系数非负，因而凸。对 $i>j+14$，程序只用两个上端点，得到常数上界。
+
+\partitle{统一归纳，含内类的最后一步}
+记 $p_{i,b}=a_i$ 或 $b_i$，依起点类别和终点区间而定。定义
+\[
+ V_i(A)=\sum_{B'} q_i(A,B')p_{i,b(E)}(u).
+\]
+在展开 $\sum_S2\gamma_i P_i(A,S)V_{i+1}(S)$ 时，固定 $B'$，每个可行 $S$ 对应的线性权重是 $q_i(A,B')/v$，所以其系数至多是 A11 中的 $x(u)$。把\emph{全部}终点一起代入 A10 的凸性不等式。右边每项再用本终点所在区间的 $Nq_i\le m(u)$、$\Psi_k$ 的单调性和上面的弦线界。因此得到式 \eqref{row}。
+
+特别地，匹配目标内类的 $v=1$ 仍用 $N=l=g$、$k=g+1$ 与 $m(u)=2g\gamma_i R(u)/(n-i)$。不将整行权重界代入单个终点的估计。
+
+\pg{A13}{初始计数与联合预算}\label{partA13}
+在 $i=j$ 用 $1+x\le\ee^x$，对式 \eqref{row} 的右端取对数。令 $v=t-j$，按 A11 求 $i=j,u=1$ 的 $x_{\rm out},x_{\rm in}$，取较大者 $A_b$。单列只取前者。记
+\[
+ P_*=\max_b(1-z_-)A_b,\quad
+ R_*=P_*\Gamma_j R_0\frac{(v+1)2^v}{\binom{n-j}v}\,f,\qquad R_0=MF.
+\]
+初始乘积的对数至多为 $R_*$。所用的因子 $f$ 与目标总数 $M_t$ 如下。
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\toprule
+目标 & $f$ & $M_t$\\
+\midrule
+单列 & $(t+1)/(v+1)$ & $\binom n{t+1}$\\
+列组 & $l$ & $\binom nt\binom gl$\\
+匹配 & $gt/(v+1)$ & $\binom nt$\\
+\bottomrule
+\end{tabular}
+\end{center}
+为证此界，对单列与匹配固定终点 $E=B'$。能到达它的初始标签共有 $MW(E)$ 个，各自的 $H(A_0)$ 相同。由 A1、A2，
+\[
+ \sum_{A_0\in\F_j,\ A_0\subseteq E}\frac{H(E)}{H(A_0)}A_b
+ \le R_0(1-z_E)A_b\le R_0P_*.
+\]
+有效终点个数分别是 $t+1$ 和 $gt$。对列组按列 $E=S$ 求和，一列中每个初始标签至多通向 $v+1$ 个终点，同一列都用相同的 $z_E$。结合 A12 的路径权重即得上表。
+
+\partitle{严格判定}
+每一族中各个目标有相同的除数 $D$，且共享初始乘积的对数上界 $R_*$。计算
+\[
+ \Delta=\log D-\log M_t-R_*,\qquad
+ \sum_{\text{全部目标族}}\exp(-\Delta)<1 .
+\]
+这就是所需的严格预算条件。结合 A9 的归纳，得到满足条件的任意深度的嵌入。第 4 节允许加细区间和调整部分终点系数。第 5 节和第 6 节则对成段的参数给出统一估计。
+
+\pg{A14}{判据 A 的重放与舍入方向}\label{partA14}
+\partitle{参数}
+每个固定深度 $d$ 在 \texttt{Fixed}$d$ 中给出层参数、目标系数、匹配余量与预算。以 \texttt{Init}$d$ 核验前缀分组、平滑初值和仿射界。\texttt{Mass}$d$ 检验各族质量上界，区间按同一目标的实际端点存储。每个目标只计一次，区间数不进入目标总数。
+
+\partitle{共同的单列估计}
+当一段早期层全用 $r=0$、单列目标及相同的 $U$ 时，可按离目标的距离 $v$ 对齐。把目标 $t$ 平移到该段末层 $T$，起始层 $i$ 相应移至 $T-v$。二项式分母不增，直接比值上界和条件上界均不减。A12 的非负系数递推因此可以共用一个标量上界。将每一步的结果再与前值取最大，便也覆盖更短的序列。实现见 \texttt{CommonBand} 和 \texttt{CommonGrid}。
+
+\partitle{多项式}
+对固定深度，\texttt{PsiFixed} 用整数计算。定点比例尺为 $Q=10^{80}$，非负的代价向上舍入。对 $x_r=((1+mx/k)^r-1)/m$，用 $x_1=x/k$ 和 $x_{r+s}=x_r+x_s+mx_rx_s$ 从二进制展开求 $x_k$。当 $mx\le10^{-10}$ 时也可直接用 $x/(1-mx/2)$ 上界，因为 $\exp(y)\le (1+y/2)/(1-y/2)$ 对 $0\le y<2$ 成立。
+
+\partitle{对数与预算}
+将 $x\ge1$ 除以二的整数次幂归约到 $1\le y\le2$，置 $z=(y-1)/(y+1)$。则
+\[
+ 0\le\log y-2\sum_{i=0}^{31}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2}{65\cdot3^{65}(1-1/9)} .
+\]
+下界逐项向下取整。$\log2$ 的上界将每项在 $z=1/3$ 时直接整除，补回 $32/Q$ 和余项。整数的对数上界用二的幂的对数减去另一对数的下界。$\log(1+Uc)/c$ 对 $c$ 不增。计算 A8 取最小值时，用每个候选值的下界。A4 的 $D_s$ 可取任意正上界，A11 的比值必须使用实际选取的两个界。对每个 $\Delta$，程序先得到严格正的下界，再用指数级数到第 24 次的部分和的倒数上界 $\exp(-\Delta)$。
+
+\partitle{复算}
+对 $d=60,63$，第 4 节给出双参数网格。其余深度使用 \texttt{GridVerify} 的单参数检查，部分深度还用 \texttt{CommonDone} 合并早期层。整数运算只需核对区间覆盖、每一步控制及预算。独立复算程序可直接从 Lean 源码提取证书。
+
+\pg{A15}{深度 70 的补配计算示例}\label{partA15}
+在 $d=70$ 时，$G(91,70)<2^{70}\le G(92,70)$，故取 $n=93$，$h=69$。各参数取为
+\[
+ (j,L,1000\delta,t_0)=(12,9,587,29).
+\]
+这十二个坐标组的长度依次为 $2,4$ 和十个 $8$。$\lambda=72/11$。第 29 至 58 层排除全部不足行。下表给出第 59 层起的匹配目标参数，$e_t$ 是本层\emph{开始}时的数量上界。最后一列是按式 \eqref{eligible} 确定的候选整数范围。
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{rrrrrr}
+\toprule
+$t$ & $e_t$ & $\beta_t$ & $10^7U$ & $10^4r_t$ & $x$\\
+\midrule
+59&0&6\,722&10\,835\,612&878&51--64\\
+60&13\,442&13\,445&10\,541\,499&1\,223&49--65\\
+61&53\,772&26\,891&10\,216\,304&1\,568&48--66\\
+62&161\,324&53\,783&9\,860\,988&1\,913&46--67\\
+63&430\,212&107\,566&9\,470\,392&2\,258&45--69\\
+64&1\,075\,554&215\,132&9\,029\,887&3\,080&43--71\\
+65&2\,581\,370&430\,264&8\,497\,728&4\,156&42--73\\
+66&6\,023\,266&860\,528&7\,820\,020&5\,012&40--76\\
+67&13\,767\,586&1\,721\,056&6\,565\,495&7\,619&39--80\\
+68&30\,977\,282&56\,604\,836\,252&2\,863\,925&19\,857&37--84\\
+69&113\,271\,627\,066&--&907\,438&--&56--88\\
+\bottomrule
+\end{tabular}
+\end{center}
+例如第 68 层中，$g=25$，$R=\lceil25-72/11\rceil=19$，$r_{68}=1.9857$。受检列组的大小从 2 至 16。此处 $e_{68}=30\,977\,282$，比这一行最小的 $L_x=625\,838\,850$ 还小。补配之后，下一层的数量上界为
+\[
+ 2(30\,977\,282+56\,604\,836\,252-1)=113\,271\,627\,066.
+\]
+第 69 层可用任意严格超集。此时所有候选 $L_x$ 都至少为 $2\,428\,914\,439\,859\,327$。所以即使计入上一行允许的全部额外标签，式 \eqref{hall} 仍能用于指定部分。
+
+\partitle{复核入口}
+该深度有 81 个目标族和 1,175 个区间单元。末端较大的计算拆成独立栏目，合并后由 \texttt{Proved70} 给出 $T_{70}$ 到 $93$ 维的嵌入。按 A13 的联合预算得到严格上界 $0.900291$。最后核对 $N(70)=92$，故 $92\le D(70)\le93$。
+
+
+\clearpage\fhead{4\quad / \quad 多步交换与末层平均}
+\titleline{4\quad 多步交换与末层平均}\label{tau}
+\partitle{交换引理}
+对 $A\subseteq E$，设 $i=|A|,\ e=|E|\le h$，置
+\[
+ b_E=\delta+W(E),\qquad \tau_E=b_EH(E),\qquad z_E=\delta H(E).
+\]
+由于 $X(T)=\delta+\widehat W(T)\ge b_E$ 对所有 $T\supseteq E$ 成立，故 $0<z_E\le\tau_E\le1$。定义
+\[
+ R_{i,e}=\prod_{r=i}^{e-1}\left(1+\frac{L}{n-r}\right)
+ =\frac{\binom{n-i+L}{e-i}}{\binom{n-i}{e-i}}.
+\]
+则
+\[
+ \frac{H(E)}{H(A)}
+ \le 1+(R_{i,e}-1)(1-\tau_E).
+ \tag{T}
+\]
+
+\partitle{证明} 独立取两个均匀样本。$T$ 是包含 $E$ 的 $h$ 元集，$Y$ 是 $[n]\setminus A$ 内的 $(e-i)$ 元集。对每个 $Y$，固定一个置换 $\pi_Y$，把 $(E\setminus A)\setminus Y$ 与 $Y\setminus E$ 的元素逐对交换，其他元素不变。这两集合的大小相等。给定 $Y$，$\pi_Y(T)$ 均匀包含 $A\cup Y$。再对 $Y$ 平均，得到包含 $A$ 的均匀 $h$ 元集，因为每个允许的 $h$ 元集恰含 $\binom{h-i}{e-i}$ 个这样的 $Y$。又有 $\pi_Y(T)\subseteq T\cup Y$，所以
+\[
+ H(A)\ge \mathbb E_{T,Y}\frac1{X(T\cup Y)}.
+\]
+
+固定 $T$。逐步无放回地抽取 $Y$，允许新抽取的点本来就在 $T$ 内。已有 $k$ 次抽取时记当前并集为 $V$。由 $k'(c_{k'-1}-c_{k'})=Lc_{k'}$ 对一切正整数 $k'$ 成立，A2 的平滑增量恒等式对任意大小的 $V$ 都成立。所有不在 $V$ 中的坐标仍可抽取，而在 $V$ 中的坐标给出零增量。因此
+\[
+ \mathbb E[X(V_{\mathrm{new}})-X(V)\mid V,\text{已抽取的点}]
+ =\frac{L(\widehat W(V)-W(V))}{n-i-k}
+ \le\frac{L(X(V)-b_E)}{n-i-k}.
+\]
+迭代后，
+\[
+ \mathbb E_Y X(T\cup Y)\le b_E+R_{i,e}(X(T)-b_E).
+\]
+倒数的凸性给出
+\[
+ H(A)\ge \mathbb E_T
+ \frac{w(T)}{R_{i,e}-(R_{i,e}-1)b_Ew(T)}.
+\]
+在 $0\le w\le1/b_E$ 上，$w\mapsto w/(R-(R-1)b_Ew)$ 的分母至少为一，二阶导数为 $2R(R-1)b_E/(R-(R-1)b_Ew)^3\ge0$。再用 Jensen 不等式得到式 (T)。
+
+\subline{4.1\quad 双参数网格与深度 63}
+\partitle{同时控制路径和起始费用}
+在 $0<z_E\le\tau_E\le1$ 上用有限个闭矩形覆盖，记一格为 $[z_-,z_+]\times[\tau_-,\tau_+]$。每个端点在所有反向步骤使用同一格。将 A12 中的常数候选收紧为
+\[
+ \min\left\{\prod_{r=i}^{e-1}C_r,\quad 1+(R_{i,e}-1)(1-\tau_-)\right\}.
+\]
+另一条候选仍为 $z_+(1+D_su)$，二者均满足弦线递推的要求。与此同时，
+\[
+ W(E)H(E)=\tau_E-z_E\le\tau_+-z_-.
+\]
+因而 A13 中的最大值可以改用 $P_*=\max_{\text{格}}(\tau_+-z_-)A_{\text{格}}$。
+
+\partitle{覆盖的验收}
+按 $\tau$ 下界从零开始，每带从 $z=0$ 横向覆盖至对角线。水平转移要求下一格的 $\tau$ 上界相同、下界不增、左端不超过前一格的右端。向上转移时前一格已触及对角线，新带的下界不超过原上界，且从零开始。末带达到 $\tau=1$。若存在未被覆盖的点，按顺序考察格子，只要点的 $\tau$ 不超过当前上界，未覆盖就迫使其 $z$ 大于该格右端；到达对角线时便与 $z\le\tau$ 矛盾。边界均在闭矩形内。见 \texttt{TauPartition}。
+
+\partitle{深度 63}
+取 $n=84,h=62,j=11,L=8,\delta=.690$，从 $t_0=26$ 开始监控。共检验 74 个目标族、562 个矩形。用精确整数向外舍入，联合预算小于 $0.897993$。由 \texttt{Tau.criterion} 与 \texttt{Proved63} 得 $D(63)\le84$，与 $N(63)=83$ 相配。
+
+\partitle{为什么需要再细化}
+当 $d=60$ 时采用另一个初始势估计。对列组随终点调整系数，对末层按中心求平均。关键是同一个列组仍共用一个除数，且每个端点的矩形在反推过程中始终固定。
+
+\subline{4.2\quad 深度 60 的端点系数}
+取 $d=60,n=80,h=59,j=11,L=9,\delta=.83$，设 $p=h/n$，$M=(2p)^j$。选定 A2 所述的前缀映射并使用其中的均值界 $F$。定义
+\[
+ \Phi(b,s)=\begin{cases}(\exp(bs)-1)/s & s>0,\\ b&s=0.\end{cases}
+\]
+它对两个非负参数均不减，可由非负幂级数证明。
+
+\partitle{列组的系数}固定第 4.1 节中覆盖端点的一个矩形。单列与匹配目标维持原有的 $U$。仅对 $l\ge2$ 的列组作如下修改。若终点 $B'$ 落入指定列 $E$ 且不是中心，则 A6 的信号 $x=H(E)/H(B')$ 满足
+\[
+ 0<x\le c_*:=\min\{C_t,\ 1+(L/g)(1-\tau_-)\}.
+\]
+这是直接步长界和式 (T) 在 $i=t,\ e=t+1$ 的情形。选取固定的 $\theta>0$，令每个终点的初始势系数为
+\[
+ U_*=\Phi(\theta,c_*),\qquad V_t(B')=U_*x .
+\]
+支撑集外仍取零。对 $0\le x\le c_*$，有 $1+U_* x\ge\exp(\theta x)$。因此若全组见证信号之和超过 $B$，对应乘积大于 $\exp(\theta B)$。A9 的除数改用 $\beta_t\exp(\theta B)$。$U_*$ 可随端点区间而变，因为每个端点及其所在列唯一，且区间沿整个反向路径保持固定。A10 的凸性估计允许各个终点有不同系数。A12 的外类与内类均从这一端点所属区间的 $U_*$ 开始。
+
+
+取 $\theta=\log(1+UC_t)/C_t$。若 $s>0$，验证 $\Phi(a,s)\le b$ 等价于 $as\le\log(1+bs)$，从而只需使用 A14 的对数下界。Lean 使用 $\exp(\theta x)-1$ 作为精确的端点振幅，网格中用 $x\Phi(\theta,c_*)$ 作上界。若 $x=0$，该端点不贡献质量。
+
+\partitle{起点的缺位数}
+以下只改进 $t=h$ 的匹配目标。此时 $E=B'$ 是 $h$ 元集，$H(E)=1/(\delta+\widehat W(E))$。记
+\[
+ P(E)=W(E)H(E)=\tau_E-z_E,\qquad P_0=p^{-j}.
+\]
+若 $W(E)=0$，端点没有任何初始来源，对初始预算的贡献为零。否则固定 $E$，从所有 $2^j$ 条前缀路径中等概率抽取标签 $X$，令 $K=|X\setminus E|$。第 $i$ 组的路径编号均匀分布，因为最后 $q_i$ 位系数构成一组基。设该组中有 $m_i$ 个坐标不在 $E$。有 $m_i\le b_i-1$（至少一条完整前缀包含于 $E$），且 $\sum_i m_i\le n-h$。不需各组独立，即有
+\[
+ \mathbb E K=\sum_i m_i/b_i
+ \le m_*:=\frac{n-h}{8}+\sum_{b_i<8}(b_i-1)(1/b_i-1/8).
+\]
+本例组长为 $2,4$ 和九个 $8$，故 $m_*=27/8$。另一种计算方法是把剩余的 $n-h$ 个缺位按组长从小到大放入各组，每组至多放 $b_i-1$ 个。
+
+\subline{4.3\quad 切线界与末层邻接}
+记 $c_k=\binom{L+k}k^{-1}$，取 $\ell=1,\ldots,6$，令 $b=c_\ell-c_{\ell+1}$，$a=c_\ell+b\ell$。相邻下降差 $c_k-c_{k+1}=Lc_k/(L+k+1)$ 不增，故对所有正整数 $k$ 有 $c_k\ge a-bk$。对零缺失单独取 $c_0=1$。于是
+\[
+ \widehat W(E)=P_0\mathbb E c_K
+ \ge (1-a)W(E)+P_0(a-bm_*).
+\]
+只保留 $a<1$ 且 $Y=P_0(a-bm_*)>0$ 的比较。除以 $X(E)=\delta+\widehat W(E)$ 便得
+\[
+ P(E)\le P_{\max}=
+ \min\left\{\tau_+-z_-,\ \min_{\ell}\frac{1-z_-(1+Y/\delta)}{1-a}\right\}.
+ \tag{M2}
+\]
+若这一上界非正，该区间没有 $W(E)>0$ 的端点。
+
+本次证书只需 $\ell=3$ 的一条切线。此时 $a=2/143$ 且 $a-bm_*=7/2080$。取不超过 $Y/\delta$ 的定点数 $\widehat r$。若某格上界为 $P$，检验
+\[
+ \tau_+-z_-\le P
+ \quad\text{或}\quad
+ 143\le141P+143z_-(1+\widehat r)
+\]
+即足够。这正是 \texttt{MomentCap} 和 \texttt{Cap60} 使用的比较。
+
+\partitle{按中心求平均}
+对 $t=h$，令 $v=h-j,\ g=n-h$，$E\sim C$ 表示两个 $h$ 元集相差一个替换，即 $|E\setminus C|=1$。每个中心有恰好 $hg$ 个邻点，每个端点也恰好对应 $hg$ 个中心。令
+\[
+ K_*=\Gamma_j\, MF\,\frac{2^v hg}{\binom{n-j}v}.
+\]
+按 A13 的推导，在取最大值之前保留各个端点的贡献。对端点 $E$，记 $A_E$ 为其区间中 A13 的两个反推系数的较大者。固定 $C$ 后，除以匹配目标的统一除数以前，其初始乘积对数的上界为
+\[
+ R_C\le \frac1{hg}\sum_{E\sim C} K_*\,A_E\,P(E).
+ \tag{M3}
+\]
+原因是每个 $E$ 至多从 $MW(E)$ 个初始标签到达，每个来源的 $H(A_0)^{-1}\le F$。指数凸性与邻接矩阵的行列和相同给出
+\[
+ \sum_{|C|=h}\exp(R_C)
+ \le\sum_{|E|=h}\exp(K_*A_E P(E)).
+ \tag{M4}
+\]
+
+
+\clearpage\subline{4.4\quad 混合矩与末层总势}
+现令 $E$ 为均匀的 $h$ 元集，记
+\[
+ \mu=\mathbb EW(E)=P_0\binom{n-j}{h-j}/\binom nh .
+\]
+对每个初始标签 $X$ 先条件于 $X\subseteq E$，由 A2 所选映射的性质，
+\[
+ \mathbb E[W(E)\widehat W(E)]
+ =\frac1M\sum_{X\in\mathcal F_j}
+  \Pr(X\subseteq E)\,\mathbb E[\widehat W(E)\mid X\subseteq E]
+ \le\mu(F-\delta).
+ \tag{M5}
+\]
+对任意固定的 $D\ge F-\delta>0$，置 $f(E)=(1+4\widehat W(E)/D)/5$。则 $\mathbb E[W(E)f(E)]\le\mu$。在任一区间内，
+\[
+ f(E)\ge f_-:=\frac{1+4\delta(1/z_+-1)/D}{5},\qquad H(E)\le z_+/\delta.
+\]
+结合式 (M2) 及 $\Phi$ 的单调性，对所有 $W(E)>0$ 的端点，
+\[
+ \exp(K_*A_E P(E))-1
+ =W(E)f(E)\frac{H(E)}{f(E)}\Phi(K_*A_E,P(E))
+ \le W(E)f(E)\frac{z_+}{\delta f_-}\Phi(K_*A_E,P_{\max}).
+ \tag{M6}
+\]
+$W(E)=0$ 时左侧为零。由式 (M4) 至 (M6)，末层初始势的总和至多为
+\[
+ \binom nh\,\exp(-\Lambda_h)\,(1+J),\qquad
+ J=\max_{\text{区间},\,P_{\max}>0}
+ \frac{\mu z_+}{\delta f_-}\Phi(K_* A_E,P_{\max}).
+\]
+因此只有末层匹配族需要把原来的逐中心统一对数代价换成 $\log(1+J)$。其他中间层匹配、单列、列组仍用原来的逐中心上界，结合多步交换引理，并在列组应用上述第 1 节。全部目标的归一化势总和必须严格小于一。
+
+
+\partitle{验收}
+在 \texttt{Moment.Final} 中，参数 $J$ 使用上式除去 $\mu$ 后的尺度，故最后检验 $1+\mu J_{\rm Lean}$。本例共 76 个目标族、2,081 个矩形，其中末层 29 个。整数预算小于 $0.914860$。由 \texttt{Moment.criterion}、\texttt{Link60} 和 \texttt{Proved60} 得 $79\le D(60)\le80$。
+
+\clearpage\fhead{5\quad / \quad 批量证书和有限区间估计}
+\titleline{5\quad 批量判据}\label{batch}
+\partitle{八个代表层}
+取 $287\le d\le499$ 中的跳点，仍令 $n=N(d)+1$、$h=d-1$。以 $g=n-h$、$H_*=1+L/g$ 记统一的单步比值界。由 A2，$C_i\le H_*$。因此在 A5、A6 中，可把行的可用容量 $n-i-\lambda$ 放宽为较小的 $(n-i)/H_*$。置
+\[
+  t_0=\lfloor n/4\rfloor,\qquad T=h-7.
+\]
+前缀深度 $j$ 满足 $2j\le t_0$。所选的 $L$ 满足 $3L\le g$，故 $H_*\le4/3$，在 $t<t_0$ 时 $2(t+1)\le(n-t)/H_*$。后续层各只设置一种目标，按下表选取组长 $l$。末层只设匹配目标，编码 $l=0$。
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccccc}
+\toprule
+$t$ & $[t_0,T]$ & $h-6,\ldots,h-3$ & $h-2$ & $h-1$ & $h$\\
+\midrule
+$l$ & 1 & 2 & 3 & 15 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+在非末层设 $r=l-1$，$\gamma_t=(n-t)/(n-t-rH_*)$。A6 只需检验长度为 $l$ 的组。用 $g_t=n-t$ 和势系数 $U_t$，除数的对数可以取
+\[
+ \begin{cases}
+ \dfrac{g_t}{2H_*}\log(1+U_t), &l=1,\\[5pt]
+ \dfrac{l(g_t-(l+1)H_*)}{2H_*}\log(1+U_t H_*),&l\ge2 .
+ \end{cases}
+\]
+第二行来自组平均阈值至少为 $(g_t-rH_*)/2$，扣去中心贡献至多 $H_*$。每一层都要求排除所有不足行，故 $\beta_t=1$，$e_t=0$。末层用 A8 和下一节的估计。
+
+\partitle{早期层的合并}
+所有早期单列共享 $U_T$。设 $u_i(t)=(t+1-i)2^{t-i}/\binom{n-i}{t-i}$。保持 $v=t-i$ 不变而将 $t$ 移到 $T$，二项式分母不增，条件放大界不减。早期 $u_j(t)$ 的相邻比值递增，故按两端的较大值控制。证书验证 $u_j(t_0)\le u_j(T)$。又 $(t+1)/(t+1-j)\le2$，故初始质量可由 $2u_j(T)MF$ 控制。计数项随层数的变化由 \texttt{BatchReward} 的相邻差估计控制。
+
+\subline{5.1\quad 末层的匹配费用}
+对 $t=h$，令 $g=n-h$，仍用 A7 定义的 $\kappa_x$。当 $g\le x\le n$ 时，由各项比值的单调性，$\kappa_x\ge\kappa_n=G(n,d)/\binom nd$。设 $1\le K_0\le\kappa_n$。在本节各跳点上，$n\ge375$、$g\ge.229n$、$U\ge15/n$。我们使用的对数除数为
+\begin{equation}
+ \log\!\left(\binom nt/10\right)+
+    (K_0g^2/2-g)\log(1+U).\label{batchhall}
+\end{equation}
+较粗的下界只保留第二项，适用于第 6 节。第一项使这里的中心总数在预算中只留下因子 $10$。
+
+\partitle{单调性}
+记 $A=x-g+1$。对满足 \eqref{eligible} 的 $x$，有 $x\ge 2g$。事实上，当 $x<2g$ 时，分母比值给出 $\kappa_x\ge 2A/g$，因为 $g\ge86$，在 $x=2g-1$ 处，首三项就给出 $1+(g-1)/(g+1)+(g-1)(g-2)/((g+1)(g+2))>2$；减小 $x$ 只会提高这些比值。该整数比较见 \texttt{SmallHall} 的依赖。对 $2g\le x<n$ 记
+\[
+ W_k=\frac{\binom{x+1}k}{(x+1)\binom x{g-1}},\qquad
+ \kappa_x-\kappa_{x+1}=\sum_{k=0}^{g-1}(g-1-k)W_k .
+\]
+后一式由二项式递推直接化简。保留 $g-2$ 至 $g-5$ 的四项，利用 $W_{k-1}/W_k=k/(x+2-k)\ge11/40$，得
+\[
+ \kappa_x-\kappa_{x+1}\ge1.86\frac{g-1}{(A+1)(A+2)}.
+\]
+另有 $z=(g-1)/A\ge.29$。对数的切线给出 $\log(1+z)\le.8z+.025\le.89z$，且 $g^2\log(1+U)/2\ge.377n$。由 $A+4\le.782n$ 可知
+\[
+ x\longmapsto\log\binom{x-1}{g-1}+\frac{g^2\kappa_x}{2}\log(1+U)
+\]
+不增。因此 A8 的每个可行候选均可在 $x=n$ 处下估，再用 $\kappa_n\ge K_0$ 和
+$\binom{n-1}{g-1}/2=(g/2n)\binom nt\ge\binom nt/10$ 即得式 \eqref{batchhall}。
+
+\subline{5.2\quad 标量递推及严格预算}
+令 $v=t-i$，$w=1,l,g$ 分别用于单列、列组及末层匹配，$\varepsilon$ 在列组为 1，其余为 0。设前缀条件期望满足 $F\le\delta+D_*$。逐层的比值上界用下式选取，其中第一条优先。
+\[
+ J_{i,t}=\begin{cases}
+ H_*^{v+\varepsilon},&v\le28,\\[2pt]
+ 1+\dfrac{D_*}{2\delta}\left(1+\dfrac{\binom{n-j}{i-j}}{\binom{h-j}{i-j}}\right),
+       &v>28,\ i\le j+55,\\[6pt]
+ 1+(n/h)^j/\delta,&\text{其余}.
+ \end{cases}
+\]
+这三项依次来自单步比值、A4 的条件增长界及全局计数。令 $\Gamma=\prod_{r=T}^{t-1}\gamma_r$，以
+\[
+ m_v=\frac{\max(vw,v+1)\,2^v\Gamma}{\binom{n-t+v}v}J_{i,t}
+\]
+同时控制内外类。初值 $a_0=U_t$，在 $v=1,\ldots,t-j-1$ 取
+\[
+ a_v=\max\{a_{v-1},\Psi_{v+1}(a_{v-1},m_v),\Psi_{v+w}(a_{v-1},m_v)\}.
+\]
+当 $v>4$ 且 $a_{v-1}m_v<2$ 时，可改用上界 $a_{v-1}/(1-a_{v-1}m_v/2)$。实际整数运算逐步向上舍入。由于两个类别都用同一上界，A11 的平均不再增加系数。按 A13 对初始标签求和，计算对应目标的初始对数上界 $R_t$，单列合并时用第 5 节的端点界。
+
+\partitle{八次检查如何推出全层结论}
+对 $T,\ldots,h$ 八层分别验证
+\[
+ R_t+\log M_t+\log n<\log D_t,
+\]
+$D_t$ 是该族除数，$M_t$ 取 A13 中的总数。末层用式 \eqref{batchhall} 抵消 $\binom nt$。早期单列的差额可由 $T$ 处下估（见 \texttt{BatchReward.reward\_margin}）。于是每层初始势的总和至多 $1/n$。总层数至多为 $h+1-j<n$，所以联合预算严格小于一。62 份证书共含 496 个层目标的核验，均由 \texttt{Batch.Recipe.certified} 转成嵌入。
+
+\subline{5.3\quad 有限区间的统一估计}\label{bands}
+在 $500\le d<12700$ 上，把平滑平均的层数改为 $d$，目标仍只监测至 $t=d-1$。令 $p=d/n$，前缀深度为 $j$，每组至多 $B$ 个坐标。沿用 A1 的路径分歧计数及 A2 的核，把平滑参数取为 $L=\lfloor \rho n\rfloor$。置 $H_*$ 为统一的单步比值上界，$t_0=\lceil.14 n\rceil$。下表的小数为精确有理数。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$d$ & $j$ & $B$ & $\rho$ & $\delta$ & $H_*$ & 单列 $U$ & 末层 $nU$\\
+\midrule
+$500$--$699$ &31&32&.0458&.12&1.20&350&21\\
+$700$--$1009$ &31&32&.044&.10&1.20&350&33\\
+$1010$--$1899$ &37&32&.038&.06&1.17&310&60\\
+$1900$--$12699$ &42&64&.029&.15&1.13&233&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+令 $k=d-t$。前两行从 $k=8$ 开始使用列组，后两行从 $k=10$ 开始。$k\ge4$ 的列组用 $(l,U)=(3,19)$。$k=3$ 时首行用 $(4,5)$，其余用 $(5,5)$；$k=2$ 时首行用 $(14,1.5)$，其余用 $(12,1.8)$。各组取 $r=l-1$。只在末层使用匹配目标。
+
+\partitle{前缀估计}
+首行用 $q_i=\min(i,5)$（$i\le15$）与 $q_i=\min(i,4)$（$i>15$），共需 638 个坐标。其余各行以 $q_i=\min(i,\log_2 B)$ 分组。令 $S_a$ 为固定 $a$ 个额外坐标在条件超集中缺失时 $c_k$ 的平均，$F_a$ 为全部出现的概率。条件超集取自大小 $n-j$ 的剩余部分，抽 $d-j$ 个点。超几何求和给出
+\[
+ F_a=\frac{\binom{d-j}a}{\binom{n-j}a},\qquad
+ (L+a)S_a=L F_a+a S_{a-1},\qquad S_0=1 .
+\]
+可逐一固定缺失数，用 $k(c_{k-1}-c_k)=Lc_k$ 验证该式。首行对 $n$ 每 20 个值成组使用保守端点，按分歧数加权后得到 $\E\widehat W\le1.75$；其余三行用几何上界控制。精确计算分别见 \texttt{LineScore}、\texttt{CompactScore}、\texttt{LowerScore}、\texttt{MiddleScore}。
+
+\clearpage\subline{5.4\quad 四个区间的预算接口}
+单列与列组均由第 5 节的截断规则分配。对单个目标，记 $\mathcal M_t$ 为总数，$\mathcal D_t$ 为除数，$R$ 为该目标在初始层未除以 $\mathcal D_t$ 前的乘积对数上界。要证
+\begin{equation}
+ \log\mathcal D_t-R-\log\mathcal M_t>\sigma n .\label{bandsave}
+\end{equation}
+本节使用的各组参数、路径上界和除数的完整算术证明在表中相应前缀的 Lean 模块中。各行都以 $g=n-d+1$ 记末层空位。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+模块前缀 & $\sigma$ 单列 & $\sigma$ 其余 & $K_0$ &
+$\log\mathcal D_{d-1}-(K_0g^2/2-g)\log(1+U)$\\
+\midrule
+\texttt{Line} &.012&.012&1.422&$\log(\binom n{d-1}/10)$\\
+\texttt{Compact} &.009&.010&1.4&$\log(\binom n{d-1}/10)$\\
+\texttt{Lower} &.009&.010&1.4&$.30n$\\
+\texttt{Middle} &.009&.050&1.4&$0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\partitle{从路径到费用}
+距目标 $v$ 步时，先以路径权重和相应的端点个数上界得到 $m_v$。前缀附近用条件增长界，目标附近用 $H_*^{v+\varepsilon}$；中段用全局上界和二项式比值的单调性。分段求和的方法见 C4、C5。当 $m_v a<2$ 时用倒数递推 $a_{\rm new}^{-1}=a^{-1}-m_v/2$。若此估计过粗，单列的第一、第二个反向步骤可直接使用
+\[
+ \Psi_2(a,m)=a+\frac{ma^2}4,\qquad
+ \Psi_3(a,m)=a+\frac{ma^2}3+\frac{m^2a^3}{27}.
+\]
+末层以 $Z_C$ 作信号。各行的 \texttt{LongSuccess.success\_actual} 先证分母为正，再证式 \eqref{bandsave}。这些量化不等式可在相应的 \texttt{LongShape}、\texttt{PathSum}、\texttt{Budgets}、\texttt{Terminal} 中逐项核对。
+
+\partitle{合计}
+每层至多有一种受检长度。四个区间分别有 $n\ge650,900,1300,2450$。直接按单列和其余目标分别求和可得
+\[
+ \sum_{\text{各层}}\mathcal M_t\exp(R)/\mathcal D_t
+ < n\exp(-\sigma_{\text{单}} n)+10\exp(-\sigma_{\text{余}} n)<1 .
+\]
+右端各项在相应起点以后递减。由联合预算和 A9 即得四个区间的上界。
+
+\clearpage\fhead{6\quad / \quad 无穷区间的统一证明}
+\titleline{6\quad 无穷区间的统一证明}
+\pg{C1}{维数范围与线性前缀}\label{partC1}
+本部分重新定义各局部参数。令 $d\ge12\,700$，$n=N(d)+1$，$p=d/n$。本部分小数均为有理数。置
+$P=.772,\ Z=.226,\ H=1.47,\ \delta=.15,\ q=.151$。首先有
+\begin{equation}
+ P<p<1-Z,\qquad n\ge2^{14},\qquad
+ R:=\frac{2^d}{\binom nd}<.324,\qquad K:=\frac{G(n,d)}{\binom nd}>1.4 .
+ \label{range}
+\end{equation}
+确实，$\binom{2d}d\ge2^d$ 给出 $n\le2d+1$。令 $\Ent(x)=-x\log x-(1-x)\log(1-x)$，$g(x)=\Ent(x)-x\log2$。当 $x=d/v\in[1/2,1]$，利用参数为 $v,x$ 的二项分布在 $d$ 处达到众数，以及尾和至多为首项的 $v+1$ 倍，得
+\[
+ (v+1)^{-1}\ee^{v g(x)}\le G(v,d)/2^d\le(v+1)\ee^{v g(x)} .
+\]
+这里所用的 $v\ge12698$，故 $\log(v+1)/v\le\log(12701)/12698$，因为左边递减。$g$ 在该区间递减。若 $p\le P$，取 $v=n-2$，则 $x\le P\cdot12700/12698$，$g(x)>\log(12701)/12698$，与 $G(n-2,d)<2^d$ 矛盾。若 $p\ge1-Z$，取 $v=n-1$，则 $g(x)<-\log(12701)/12698$，与 $G(n-1,d)\ge2^d$ 矛盾。因此 $n>12700/.774$。由 $G(n-1,d)$ 的几何级数上界，$R\le(1-P)/(1-(1-P)/P)<.324$。在 $G(n,d)$ 中前六个相邻比值都大于 $.29$，这给出 $K$ 的下界。
+
+\partitle{前缀参数}
+根据 $n$ 选下表唯一一行。最后一行的 $a$ 为非负整数。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccc}
+\toprule
+$n$ 所在区间 $[N_0,E_0)$&前缀深度 $j$&每层最多使用的坐标数 $B$\\
+\midrule
+$[2^{14},2^{15})$&40&32\\
+$[2^{15},2^{18})$&46&32\\
+$[2^{18+9a},2^{27+9a})$&$62+18a$&$64\cdot2^a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\partitle{线性编码}
+令 $B=2^b$。对每个 $1\le i\le j$，在 $\mathbb F_2^b$ 选一个固定非零向量 $e$，再独立均匀选取向量 $v_{i,k}$，$1\le k<i$。分支串 $x$ 走到第 $i$ 层时，在该层专用的坐标组里加入编号
+\[
+ L_i(x)=x_i e+\sum_{k<i} x_k v_{i,k}
+\]
+对应的坐标。只须为映射的像预留坐标。各组互不相交，总数不超过 $m=\sum_{i=1}^j\min(2^i,B)$。两个不同的同长串在首个分歧位置一定加入不同坐标，所以每层单射。固定线性映射后，在二元域上给输入串加上任意一条长 $j$ 的串，会在各组内诱导编号平移。这些置换在第 $j$ 层的标签族 $\F_j$ 上传递。
+
+
+\pg{C2}{选择前缀并调整后续的分配}\label{partC2}
+令 $M=(2p)^j$，$W(T)=|\{A\in\F_j:A\subseteq T\}|/M$。在某个前缀标签 $A_0$ 已全部选中而其余坐标独立以概率 $p$ 选中的模型中，我们可以固定一组线性映射，使所有 $A_0\in\F_j$ 同时满足
+\begin{equation}
+ \E W(T)\le D_*:=(2P)^{-j}+
+ \sum_{s=1}^j 2^{-s}P^{1-s}\left(1+\frac{P^{-1}-1}{B}\right)^{j-s}.
+ \label{CD}
+\end{equation}
+取 $A_0$ 对应零串。另一个串的首个一在位置 $s$ 时，前 $s-1$ 位相同，第 $s$ 位必异，后面每位独立地以 $1/B$ 的概率编号相同。这是因为每行都含有独立均匀项 $v_{i,s}$。这种串有 $2^{j-s}$ 条，每条的平均包含概率为 $p(p+(1-p)/B)^{j-s}$。计入零串后除以 $M$，用 $p\ge P$ 得上界 \eqref{CD}。取不超过平均上界的一组映射，上一页的传递性就保证全部前缀都有同一界。
+
+\partitle{取整前的概率}
+对于 $|A|\le d$ 定义
+\[
+ w(T)=\frac1{\delta+W(T)},\quad
+ h(A)=\E_{T\supseteq A,\ |T|=d}w(T),\qquad
+ P_i(A,B')=\frac{h(B')}{(n-i)h(A)}
+\]
+其中平均取均匀 $d$ 元超集，$|A|=i<d$，$B'$ 为直接上邻。其余转移为零。由双计数，所有上邻的 $h$ 的平均为 $h(A)$，故各行和为一。$w$ 随包含关系递减，故
+\[
+ |\{A_0\in\F_j:A_0\subseteq S\}|\ h(S)\le M.
+\]
+令 $\Om_i$ 为包含至少一个 $A_0$ 的所有 $i$ 元集。若 $A\in\Om_i$，再强制选中 $i-j$ 个坐标，每条路径的包含概率至多增为原来的 $p^{-(i-j)}$ 倍。转回均匀 $d$ 元超集时，每个指定的、尚未选定的 $k$ 元集全被选中的概率不超过 $p^k$。故由 Jensen 不等式
+\begin{equation}
+ h(A)^{-1}\le\delta+D_*p^{-(i-j)},\qquad
+ h(A_0)=h_0\ge(\delta+D_*)^{-1}.
+ \label{inv}
+\end{equation}
+
+\partitle{单步上界}
+先取 $B'=A\cup\{x\}$ 的均匀 $d$ 元超集 $T$，以概率 $(d-i)/(n-i)$ 保留，否则删掉 $x$，从 $[n]\setminus T$ 均匀补一个坐标。所得集合为 $A$ 的均匀 $d$ 元超集。若补到前缀坐标组以外，权重不会降低。因此
+\begin{equation}
+ h(B')/h(A)\le \big(1-m/(n-d)\big)^{-1}\le H .
+ \label{H}
+\end{equation}
+参数表中的数值界及其对无穷多行的一致性见第 C8 节。
+
+\pg{C3}{怎样控制同一行附近的过载}\label{partC3}
+每个实际的 $t$ 元标签占一行，上邻 $(t+1)$ 元集 $S$ 占一列。初始的边权为 $2P_t(A,S)$，列和等于 $2Y_t(S)/(n-t)$，其中
+\[
+ X_t(S)=\#\{A\in\F_t:A\subset S\},\qquad
+ Y_t(S)=\sum_{A\in\F_t,\ A\subset S} h(S)/h(A).
+\]
+$\F_t$ 是第 $t$ 层已用的全部标签。中间层列容量为一。最后一步另设匹配目标，由 A7 和 A8 处理。记 $k=d-t$。
+
+\partitle{早期层}
+$k\ge11$ 时，要求 $X_t(S)\le(n-t)/(2H)$。于是 $Y_t(S)\le HX_t(S)\le(n-t)/2$。对 $t<t_0:=\lceil.05n\rceil$，要求由 $X_t(S)\le t+1$ 自动满足。
+
+\partitle{末端九个中间层}
+对 $2\le k\le10$ 取下表组长 $l$，记 $A_t=(n-t-(l-1)H)/2$。若 $Y_t(S)>A_t$ 则称列 $S$ 过载。要求每个 $t$ 元集的直接上邻中，过载列不超过 $l-1$ 个。删除这些列，将各行余下的权重按比例放大，使行和恢复为二。删除的概率质量至多 $(l-1)H/(n-t)$，所以边权至多为 $2\gamma_t P_t$，其中 $\gamma_t=(1-(l-1)H/(n-t))^{-1}$。由 $A_t$ 的选择，新列和至多一。早期取 $\gamma_t=1$。
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c|rrr}
+$k$&$4$ 至 $10$&3&2\\\hline
+$l$&3&5&12\\
+势函数参数 $U$&19&5&1.8
+\end{tabular}
+\end{center}
+所有进入目标层 $t\le d-1$ 前的 $\gamma_i$ 乘积至多为 $1.012$，只须计入七个三列组、一个五列组、一个十二列组。
+
+\partitle{失败的见证}
+固定 $t$ 元中心 $C$ 和 $l$ 个不同上邻组成的集合 $\mathcal S$。取
+\[
+ f_t(A)=\ind_{\{A\ne C\}}\sum_{S\in\mathcal S,\ A\subset S} h(S)/h(A).
+\]
+任意两列的共同 $t$ 元子集只有 $C$，故 $f_t\le H$。若该组全部过载，则 $\sum_{A\in\F_t}f_t(A)>l(A_t-H)$。早期取 $f_t(A)=\ind_{\{A\subset S\}}$。末层 $k=1$ 取 $g=n-t$ 和 $f_t(A)=\ind_{\{|A\setminus C|=1\}}$，对每个中心监测全部 $g$ 个上邻，令 $U=100/n$。
+\pg{C4}{把目标向前递推}\label{partC4}
+对每个目标，从其所在层出发，定义 $f_i=2\gamma_i P_i f_{i+1}$，其中 $j\le i<t$。设
+\[
+ m_i^*=\max_{A\in\Om_i} f_i(A),\qquad
+ R^*=\sum_{A\in\F_j}f_j(A),\qquad V^*=\sum_{i=j}^{t-1}m_i^* .
+\]
+这些量在取整前即已固定。以下先只看一列 $S$，暂不乘 $\gamma_i$，且在末端把删去的中心加回，所得估计仍是上界。令
+\[
+ u_i(t)=\frac{(t+1-i)2^{t-i}}{\binom{n-i}{t-i}}.
+\]
+从 $A\subset S$ 出发，均匀增加坐标时，每个 $t$ 元超集等可能。使用 $P_i$ 后，每条路径的概率多乘了 $h(B')/h(A)$，其中 $B'$ 是终点。故两类单列的递推值分别为
+\begin{align}
+ f_i^{\rm early}(A)&=\frac{2^{t-i}}{\binom{n-i}{t-i}}
+  \sum_{\substack{A\subseteq B'\subset S\\|B'|=t}}\frac{h(B')}{h(A)},\\
+ f_i^{\rm late}(A)&=u_i(t)\frac{h(S)}{h(A)} .
+\end{align}
+若 $A\not\subset S$ 则为零。第二式利用了终点权重 $h(S)/h(B')$ 恰好消去 $h(B')$。用第 C2 节的质量界，先对 $A\in\F_j$ 求和，得到单列总影响的上界
+\[
+ R^{\rm early}\le \frac{M}{h_0}u_j(t)\frac{t+1}{t+1-j},
+ \qquad R^{\rm late}\le \frac{M}{h_0}u_j(t).
+\]
+
+\partitle{端点估计}
+用 $(x)_j$ 表示下降阶乘。由 $\log(1+x)\le x$ 及第 C8 节的参数检查，
+\[
+ L:=p^j\frac{(n)_j}{(d)_j}\le
+ \exp\!\left(\frac{(1-p)j(j-1)}{2(d-j)}\right)<1.015,\qquad
+ M u_j(d-1)=\frac{R(n-d+1)}2 L<.0377n .
+\]
+$u_j(t-1)/u_j(t)=(n-t+1)/(2(t+1-j))$，在末端十次回退均至多 $q$。在 $t_0$ 处，由 $\binom ab\ge(a/b)^b$ 得 $M u_j(t_0)\le n^5\,8^{-.047n}<.0377nq^{10}$。又 $u_j(t+1)/u_j(t)$ 递增，故早期只需比较两端。利用 $D_*<2.12$、$j\le.0025n$ 和式 \eqref{inv}，
+\[
+ R^{\rm early}<10^{-9}n,\qquad R^{\rm late}<.087n q^{k-1}.
+\]
+注意 $R$ 是全树的叶子数比值，带上标的 $R$ 表示目标从初始层收到的总影响。
+
+
+\pg{C5}{单个初始标签的影响}\label{partC5}
+\partitle{单列的最大值求和}
+先继续忽略 $\gamma_i$。由式 \eqref{inv}、\eqref{H} 和 $h\le1/\delta$，对于 $j\le i<t$，单列的递推值至多为
+\begin{equation}
+ u_i(t)\min\!\left\{\left(1+\frac{D_*}{\delta}\right)P^{-(i-j)},\
+  H^{t-i+e},\ 1+\frac{P^{-j}}{\delta}\right\},\label{mi}
+\end{equation}
+其中早期 $e=0$，末端 $e=1$。第三个界用 $W(T)\le p^{-j}$。把 $t$ 和 $i$ 同时增加相同的量，分母的二项式系数不增，故整个上界不减。所以对 $t_0\le t\le d-11$ 把 $t$ 平移到 $d-11$，在末端则保留 $t=d-k$。这样只会放宽求和上界。
+
+取 $I=\lfloor.009n\rfloor$。平移后 $t\ge d-11$。相邻比值在实变量 $i$ 上递增，故对 $i\le I$ 代入连续端点 $.009n$ 即有
+\[
+ \frac{u_{i+1}(t)}{u_i(t)}=\frac{n-i}{2(t+1-i)}\le\frac{.991}{2(P-.009-10/n)}<.65.
+\]
+故用式 \eqref{mi} 的第一项，对 $j\le i\le I$ 求和，得到
+\[
+ \frac{.0377 n}{M}\frac{1+D_*/\delta}{1-.65/P}q^{\min(k-1,10)}
+ \le .0032 q^{\min(k-1,10)} .
+\]
+最后一步是第 C8 节的分段估计。这里 $I\ge j+105$，故首段和中包含起始项，也给出 $u_j(t)<1$。
+
+\partitle{中间段}
+上述比值随 $i$ 递增。在 $I\le i\le t-10$ 上，$u_i(t)$ 的最大值在端点取得。因 $u_j(t)<1$，左端至多 $.65^{.0065n-1}$，右端至多 $11(20/(Zn))^{10}$。用 $P^{-j}\le n^2$ 及式 \eqref{mi} 的第三项，中间段之和至多
+\[
+ 8 n^3\left(.65^{.0065n-1}+11(20/(Zn))^{10}\right)<10^{-6}.
+\]
+两项随 $n$ 递减，指数下界在 $n=16384$ 时已超过 $105$。
+
+\partitle{末九步}
+令 $v=t-i$。式 \eqref{mi} 的第二项在 $1\le v\le9$ 的和至多为
+\[
+ H^e\left(\frac{4H}{Zn}+\sum_{v=2}^9(v+1)\left(\frac{2vH}{Zn}\right)^v\right).
+\]
+合并中间段，早期此两段之和小于 $.00160$，末端小于 $.0024$。再加首段、恢复组长和 $\gamma_i$ 的乘积，得到
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+目标 & $V^*$ 上界 & $R^*/n$ 上界\\
+\midrule
+早期单列 & $.00161$ & $10^{-9}$\\
+末端列组 & $1.012\,l(.0024+.0032q^{k-1})$ & $1.012\,l\cdot.087 q^{k-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\pg{C6}{同时取整}\label{partC6}
+\partitle{交替路引理}
+设有限二部图上的非负边权行和均为二，列和 $y_B\le1$。存在一种随机零一分配，保持行和为二，列和 $I_B$ 为零或一，且对任意非负 $z_B$，
+\begin{equation}
+ \E\prod_B(1+z_B I_B)\le\prod_B(1+z_B y_B).\label{round}
+\end{equation}
+在严格介于零与一的边中，若有圈就找一个简单圈。若无圈但仍有这类边，取一个非平凡树分量中两片叶子间的路径。行和为整数，所以路的两端都是列顶点。沿圈或路交替加减同一变量，在边权允许区间的两个端点随机选取该变量，使其条件均值为零。路端列只有一条分数边，不会违反列和限制。每次至少多一条整数边。圈上所有列和不变，路上只有两个端列和作相反变化，故右端乘积为凹二次式或仿射式。条件期望不增加，有限步即得式 \eqref{round}。
+
+\partitle{带权的势函数}
+每个目标记上界 $0\le f_t\le C$，在单列和列组情形，失效时必有 $\sum_{A\in\F_t}f_t(A)>B_*$。早期取 $C=1$，$B_*=(n-t)/(2H)$ 和 $U=1200$。中间层的列组取 $C=H$，$B_*=l(A_t-H)$ 和第 C3 节的 $U$。末层取 $C=1,\ B_*=1.4g^2/2-g$，$U=100/n$。匹配失败时由 A8 保证一整族的势之和至少为一。定义
+\[
+ a_i=\left(\frac1U-\frac12\sum_{s=i}^{t-1}m_s^*\right)^{-1},
+ \qquad Q_i=\frac{\prod_{A\in\F_i}(1+a_i f_i(A))}
+ {(1+UC)^{B_*/C}} .
+\]
+所有分母为正，见下页。由 $\log(1+Ux)$ 在 $[0,C]$ 上的凹性，对单列和列组，失效时 $Q_t>1$。
+
+\partitle{递推}
+在每层只保留未到期及恰好到期的目标。若 $Q_i$ 总和小于一，到期的要求均成立，故可按第 C3 节进行分配。删掉到期项。对 $i<d-1$，剩余各目标均可用式 \eqref{round}。条件于已作出的所有选择，有
+\begin{align*}
+ (1+UC)^{B_*/C}\E Q_{i+1}
+ &\le \prod_B(1+a_{i+1} f_{i+1}(B)y_B)\\
+ &\le\exp\left(a_{i+1}\sum_{A\in\F_i} f_i(A)\right)
+ \le\prod_{A\in\F_i}(1+a_i f_i(A)).
+\end{align*}
+中间一步使用边权至多 $2\gamma_i P_i$。最后一步用 $0\le x<2$ 时
+\[
+ \ee^x\le\frac{1+x/2}{1-x/2}=1+\frac{x}{1-x/2}.
+\]
+此式对两侧取对数求导可证。取 $x=a_{i+1}f_i(A)\le a_{i+1}m_i^*<2$，再用 $a_i^{-1}=a_{i+1}^{-1}-m_i^*/2$。因此总能选到一个整数分配使剩余目标总和不增。不同父亲拿到的孩子互异，按任意顺序标为左右孩子即可。只剩检验初始总和及最后一步。
+
+
+\pg{C7}{初始势函数与叶层}\label{partC7}
+对每个目标有
+\[
+ \log Q_j\le\frac{R^*}{1/U-V^*/2}-\frac{B_*}{C}\log(1+UC).
+\]
+\partitle{早期}
+第 C5 节的表给出 $0<a_j<40000$。一层有 $\binom n{t+1}$ 项。由于 $\Ent(x)/(1-x)$ 在 $(0,1)$ 递增，且 $(t+1)/n\le.774$，这一层初始总和的对数至多
+\[
+ 40000\cdot10^{-9}n-(n-t)
+ \left(\frac{\log1201}{2H}-\frac{\Ent(.774)}{.226}\right)<-.009 n .
+\]
+这里用到了 $n-t-1\le n-t$。合计至多 $n\exp(-.009n)$。
+
+\partitle{末端的列组}
+令 $n_0=16384$。按 $k$ 取第 C3 节的 $l,U$。下面的参数只需作三行计算，因为 $4\le k\le10$ 时可统一按 $k=4$ 估计。令
+\begin{align*}
+ v&=1.012\,l(.0024+.0032q^{k-1}),& r&=1.012\,l\cdot.087q^{k-1},\\
+ b&=l\left(\frac{1}{2}\left(Z-\frac{(l-1)H}{n_0}\right)-\frac H{n_0}\right),&
+ c&=\log 2+\frac{l\log n_0}{n_0}.
+\end{align*}
+则 $V^*\le v,\ R^*\le rn,\ B_*\ge bn$，每层项数至多 $2^n n^l\le\exp(cn)$。下面列出的最后一列均为向下舍入的余量
+\[
+ J=\frac bH\log(1+UH)-\frac{r}{1/U-v/2}-c.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $l$ & $U$ & $v$ 小于 & $1/U-v/2$ 大于 & $J$ 大于\\
+\midrule
+$4$ 至 $10$&3&19&.0074&.048&.061\\
+3&5&5&.0126&.19&.065\\
+2&12&1.8&.0351&.53&.190\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subline{C7（续）\quad 从末层预算到叶标签}
+\partitle{末层的总预算}
+记 $g=n-d+1$，则 $.226n\le g\le .229n$。A8 中 $e_t=0$。由 $\kappa_x\ge K>1.4$ 和 $L_x\ge1$，式 \eqref{hall} 的右侧至少为
+\[
+ (1+U)^{B_*},\qquad B_*=1.4g^2/2-g,\quad U=100/n.
+\]
+所以排除总势达到一就足以保证末层的二重匹配。对每个中心，可把它的全部 $g$ 个上邻作为 $g$ 个单列上界，去掉中心后每个有效终点恰好出现一次。
+
+由 C4 和 C5，末层每个中心都有
+\[
+ V^*\le1.012g\cdot.00481\le .00112n,\qquad
+ R^*\le 1.012g\cdot .087n/.95\le .0213n^2 .
+\]
+确实，式 \eqref{mi} 对末层使用 $e=0$，其首段至多 $.0032$，中段至多 $10^{-6}$，末九步至多 $.00160$。初始计数额外保留 $(t+1)/(t+1-j)$，不超过 $1/.95$。另一方面
+\[
+ B_*\ge .035n^2,\qquad
+ \log(1+100/n)\ge 99/n,\qquad
+ 1/U-V^*/2\ge n/106 .
+\]
+使用中心数上界 $2^n$，可得
+\[
+ B_*\log(1+U)-\frac{R^*}{1/U-V^*/2}-n\log2
+ \ \ge\ ( .035\cdot99-106\cdot.0213-\log 2 )n>n/2.
+\]
+因此全部目标的初始总和至多
+$n\exp(-.009n)+10\exp(-.05n)<1$。递推至 $t=d-1$ 时，A8 排除最后的 Hall 障碍，故每个实际父节点都能分配两个互不重合的严格超集。叶标签的重量至少为 $d$，与先前所有层分开。大深度的证明至此只余 C8 的常数核验。\done
+\clearpage\pg{C8}{无穷多个参数区间的统一检查}\label{partC8}
+本节补齐上文涉及前缀表的常数。对第 C1 节的每个区间，以 $N_0$ 代替分母中的 $n$，以 $E_0$ 代替分子中的 $n$。最后一类区间用 $m\le jB$，前两行直接用 $m=\sum_{i=1}^j\min(2^i,B)$。下表给出三类区间首次出现时的向上舍入值，第三行把 $D_*$ 放宽为
+\[
+ D'=\frac{P}{2P-1}\left(1+\frac{P^{-1}-1}{B}\right)^j .
+\]
+这一放宽由式 \eqref{CD} 把括号的每个幂替换为 $j$ 次幂，再将首项并入几何级数余尾得到。前两行取 $D'=D_*$。记
+\[
+ L_0=\left(1-\frac{(1-P)j(j-1)}{2(PN_0-j)}\right)^{-1},\qquad
+ F_0=\frac{.0377 E_0}{(2P)^j}\frac{1+D'/\delta}{1-.65/P}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{rrrrrr}
+\toprule
+$j$&$B$&$D'$ 小于 & $(1-m/(ZN_0))^{-1}$ 小于&$L_0$ 小于&$F_0$ 小于\\
+\midrule
+40&32&1.998&1.469&1.015&.003184\\
+46&32&2.111&1.228&1.015&.001979\\
+62&64&1.888&1.072&1.015&.000876\\
+\bottomrule
+\end{tabular}
+\end{center}
+上表中 $L\le L_0$，因为逐项有 $(1-i/n)/(1-i/d)=1+(1-p)i/(d-i)$，连乘至多取指数，再用 $\exp x\le1/(1-x)$。同时 $j/N_0\le.0025$、$P^{-j}\le N_0^2$、$2^j\le N_0^4$。
+
+\partitle{第三类区间如何延伸}
+$a$ 增加一时，两个端点都乘 $512$，$j$ 加 $18$，$B$ 乘二。$jB/N_0$、$j^2/N_0$、$P^{-j}/N_0^2$ 和 $2^j/N_0^4$ 均减小。$D'$ 中的幂也减小。写 $x=(P^{-1}-1)/B$，因 $j\ge62$，有
+\[
+ (1+x/2)^{j+18}\le(1+x)^j .
+\]
+例如 $0\le x\le1$ 时 $(1+x/2)^3\le(1+x)^2$ 且 $j+18\le3j/2$。又 $(2P)^{18}>512$，故 $F_0$ 也减小。这说明检查前三个起始区间足够。
+
+\partitle{数值复核}
+
+所有区间端点及放大常数在 \texttt{Bands} 中证明。对数与正幂的界由 \texttt{Logarithms}、\texttt{Budgets} 和 \texttt{Terminal} 核验，经 \texttt{LongSuccess} 与 \texttt{LargeDepth} 汇合。
+
+\clearpage\fhead{7\quad / \quad 全称结论与渐近常数}
+\titleline{7\quad 合并证明与等号实例}\label{conclude}
+\begin{proof}[定理 \ref{main} 的上界]
+深度零取空集即可。第 6 节给出所有 $d\ge12700$ 的嵌入。第 5.3 至 5.4 节的四个区间接合后把起点降到 500。第 5 节的批量证明覆盖 $287\le d<500$ 内的全部 62 个跳点。由 500 开始向下归纳，跳点使用其证书，其余深度用式 \eqref{prune}，故上界对 $d\ge287$ 成立。
+
+第 3 至 4 节与附录的 68 个证书覆盖 $57\le d<287$ 的全部跳点。第二次向下归纳给出此区间的上界。最后用第 2 节处理深度 1 至 56。这样所有深度都已覆盖。下界和深度 14 的论证见第 1 节。
+\end{proof}
+
+\partitle{最小值与存在性}
+补零坐标保持全部严格边与单射。因此上界等价于下述二进制串命题：
+\[
+ \sum_{i=d}^{n}\binom ni\ge 2^d
+ \quad\Longrightarrow\quad
+ \text{存在一份取值为 $n+1$ 位串的全树单射，满足第 1 节的边条件。}
+\]
+反向只须取 $n=N(d)$。标签用有限集、定长函数或布尔列表表示，三种表述的双向转换分别见 \texttt{Original} 和补充模块 \texttt{ListBridge}。
+
+\partitle{另外两个等号实例}
+设 $d\ge2$ 且 $D(d)\le n$。在根的两个子标签中各选一个坐标，使两者不同。根处的两个标记给出 $G(n,d)\ge 2^d+G(n-2,d)$。代入 $d=87,n=114=N(87)$ 即排除 114 位，故 $D(87)=115$。对 $d=97$ 还须多看一层。设 $n\ge4$，记左、右分支所选坐标为 $a,b$，并从左子节点的两条出边各取一个新坐标 $c,e$。它们都不同于 $a$。把 $b,c,e$ 扩充或补齐为三个不同于 $a$ 的坐标。所有含 $a$ 而避开这三个坐标的集合都不能作叶子，因为右分支必含 $b$，左分支必含 $c$ 或 $e$。此禁用族与同时避开 $a,b$ 的族不交。因此
+\[
+ G(n,d)\ge 2^d+G(n-2,d)+G(n-4,d-1).
+\]
+取 $n=127=N(97)$ 违反此式，故 $D(97)=128$。见 \texttt{Depth97} 和 \texttt{LastThirteen}。
+
+\clearpage\subline{7.1\quad 极限常数的确定}
+\begin{proof}[定理 \ref{rate}]
+置 $F(a)=a\log a-(a-1)\log(a-1)$。在 $1<a<2$ 上，$F'(a)=\log(a/(a-1))>0$。取 $q=100000$，将 $F((p+q)/q)$ 与 $\log 2$ 比较，只须比较
+\[
+ (p+q)^{p+q}\quad\text{与}\quad p^p(2q)^q .
+\]
+$p=29381$ 时左边较小，$p=29382$ 时左边较大，两个整数比较均由内核验算。介值定理给出唯一的根 $\alpha$，且 $1.29381<\alpha<1.29382$。
+
+\partitle{下界}
+对 $x>0$，函数 $\log(2x)-\alpha\log(1+x)$ 在 $x_*=1/(\alpha-1)>1$ 处取最大值零。这可直接求导，也可对两个正数 $\alpha x/(1+x)$ 和 $\alpha/((\alpha-1)(1+x))$ 分别用 $\log u\le u-1$，加权系数取 $1,\alpha-1$。令 $n=N(d)$，由二项式展开有
+\[
+ (1+x_*)^n\ge x_*^d G(n,d)\ge(2x_*)^d .
+\]
+取对数得 $\alpha d\le N(d)$。
+
+\partitle{上界}
+设 $d\ge1$、$m=N(d)-1$。由粗构造 $m+1\le 2d$。若 $m\le d$，则 $D(d)\le d+2$ 已足够。否则置 $x=d/(m-d)>1$。由连续项比值 $x(m-k)/(k+1)$ 可知 $\binom mk x^k$ 在 $k=d$ 处最大。利用 $G(m,d)<2^d$ 得
+\[
+ (1+x)^m\le(m+1)\binom md x^d\le(m+1)(2x)^d .
+\]
+故 $(m-\alpha d)\log(1+x)\le\log(m+1)$。若 $m\ge\alpha d$，用 $\log(1+x)\ge\log 2$；否则上界自动成立。结合定理 \ref{main} 和 $D(d)\le m+2$，两种情形均给出
+\[
+ \boxed{\quad 0\le\frac{D(d)}d-\alpha
+          \le \frac3d+\frac{\log d}{d\log2}.\quad}
+\]
+右边趋于零。这也解释了原帖提出的近似比例 $1.29$。
+\end{proof}
+
+\clearpage\fhead{附录\quad / \quad 证书索引与复现}
+\titleline{附录 A\quad 有限深度索引}\label{indexpage}
+\partitle{固定深度证书}
+在 $57\le d<287$ 上，Lean 对下列三组共 68 个深度分别构造嵌入。每个 $d$ 的直接结论见文件 \texttt{TreeAudit/Proved}$d$\texttt{.lean}。相应的组定理依次是 \texttt{first\_proved}、\texttt{middle\_proved}、\texttt{last\_proved}。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+模块 & 深度\\
+\midrule
+\texttt{FirstGroup} & $60,\ 63,\ 66,\ 70,\ 73,\ 76,\ 80,\ 83,\ 87,\ 90$\\
+ & $93,\ 97,\ 100,\ 103,\ 107,\ 110,\ 113,\ 117,\ 120,\ 124$\\
+ & $127,\ 130,\ 134,\ 137,\ 140,\ 144,\ 147,\ 151,\ 154,\ 157$\\
+\midrule
+\texttt{MiddleGroup} & $161,\ 164,\ 168,\ 171,\ 174,\ 178,\ 181,\ 184,\ 188,\ 191$\\
+ & $195,\ 198,\ 201,\ 205,\ 208,\ 212,\ 215,\ 218,\ 222$\\
+\midrule
+\texttt{LastGroup} & $225,\ 228,\ 232,\ 235,\ 239,\ 242,\ 245,\ 249,\ 252,\ 256$\\
+ & $259,\ 262,\ 266,\ 269,\ 272,\ 276,\ 279,\ 283,\ 286$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\partitle{批量证书}
+在 $287\le d<500$ 上，下列 62 个深度由 \texttt{BatchSelection} 选出并由 \texttt{BatchDepth} 接入主定理。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{}}
+\toprule
+$289,\ 293,\ 296,\ 300,\ 303,\ 306,\ 310,\ 313,\ 317,\ 320,\ 323$\\
+$327,\ 330,\ 334,\ 337,\ 340,\ 344,\ 347,\ 350,\ 354,\ 357,\ 361$\\
+$364,\ 367,\ 371,\ 374,\ 378,\ 381,\ 384,\ 388,\ 391,\ 395,\ 398$\\
+$401,\ 405,\ 408,\ 412,\ 415,\ 418,\ 422,\ 425,\ 429,\ 432,\ 435$\\
+$439,\ 442,\ 446,\ 449,\ 452,\ 456,\ 459,\ 462,\ 466,\ 469,\ 473$\\
+$476,\ 479,\ 483,\ 486,\ 490,\ 493,\ 496$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\partitle{如何核对没有漏项}
+逐一比较 $N(d+1)$ 和 $N(d)+1$。第一段有 230 个深度，其中 68 个跳点和 162 次子树传递；第二段有 213 个深度，其中 62 个跳点和 151 次传递。两段右端各有独立上界。形式化的 \texttt{Coverage.sweep} 直接检验每个需要独立证明的深度确实在表中，随后由 \texttt{Peaks.descend} 完成归纳。
+
+\clearpage\titleline{附录 B\quad 复现、署名与参考文献}
+\partitle{形式化入口}
+仓库中的主定理为 \texttt{TreeAudit.one\_extra}，双侧界为 \texttt{TreeAudit.all\_depths}。定理 \ref{rate} 的补充证明见 \texttt{supplement/FinalComparison.lean} 中的 \texttt{MO168099.exact\_rate}。显式误差界见 \texttt{RateLimit}。主项目含 1,351 份 Lean 源码，补充部分另有 12 份。\texttt{Paper.lean} 依照论文次序汇集结论，与两部分一同编译。主项目的无项目缓存重编已完成，采用 Lean 4.19.0 及仓库固定的 Mathlib 提交。主结论的传递公理为 \texttt{propext}、\texttt{Classical.choice} 与 \texttt{Quot.sound}。
+
+\partitle{本地复验}
+在仓库根目录执行以下命令。第一条核对源码摘要和历史记录，后两条获取库依赖并在新目录顺序重建主项目、补充模块与论文入口。重建耗时较长。
+\begin{quote}\small\ttfamily
+python3 tools/verify.py\\
+lake exe cache get\\
+lake env python3 tools/verify.py --full
+\end{quote}
+独立的整数复算见 \texttt{tools/integer/audit.py}。复算程序提供交叉检查，定理的逻辑证明由 Lean 文件给出。
+
+\partitle{署名及使用}
+作者为甄喜亮、胡涵。本文的推导、实现与复核使用了生成式 AI 辅助，独立 Agent 复核属于自动化检查。稿件尚未经人类同行评审，未主张全球优先权。原题及相关文献归相应作者。本文采用 CC BY-NC 4.0，代码采用 PolyForm Noncommercial 1.0.0。第三方材料按各自许可使用。
+
+\renewcommand{\refname}{参考文献}
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{mo} domotorp. \href{https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube}{Monotone embedding of complete binary tree in hypercube}. MathOverflow 168099, 2014, revised 2015.
+\bibitem{oriented} S. L. Bezrukov. \href{https://doi.org/10.1017/S0963548300000948}{On Oriented Embedding of the Binary Tree into the Hypercube}. 1994.
+\bibitem{rounding} R. Gandhi, S. Khuller, S. Parthasarathy and A. Srinivasan. \href{https://www.cs.umd.edu/~srin/PDF/2005/depround-dec05.pdf}{Dependent Rounding and its Applications to Approximation Algorithms}. 2006.
+\bibitem{shadows} P. Keevash. \href{https://arxiv.org/abs/0806.2023}{Shadows and intersections: stability and new proofs}. 2008.
+\bibitem{weak} D. Pálvölgyi. \href{https://doi.org/10.23638/DMTCS-20-1-7}{Weak embeddings of posets to the Boolean lattice}. Discrete Mathematics \& Theoretical Computer Science, 20(1), 2018.
+\bibitem{lean} The Lean community. \href{https://github.com/leanprover/lean4/tree/v4.19.0}{Lean 4.19.0} and \href{https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b}{Mathlib}. Source revisions fixed by the accompanying project.
+\end{thebibliography}\endgroup
+
+\end{document}

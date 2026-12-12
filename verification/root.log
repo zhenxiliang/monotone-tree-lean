@@ -1,0 +1,56 @@
+TreeAudit: 19008 theorem declarations; transitive axioms [propext, Quot.sound, Classical.choice]
+def TreeAudit.OneExtra : Prop :=
+∀ (d : ℕ), 0 < d → TreeAudit.dimension d ≤ TreeAudit.threshold d + 1
+theorem TreeAudit.one_extra : TreeAudit.OneExtra :=
+TreeAudit.Exhaustion.sufficient
+  (fun d hd h =>
+    (TreeAudit.T19Range.through58 d hd
+        (Decidable.byContradiction fun a => TreeAudit.one_extra._proof_1 d hd h a)).right)
+  TreeAudit.Exhaustion.first_proved TreeAudit.Exhaustion.middle_proved TreeAudit.Exhaustion.last_proved
+TreeAudit.all_depths (d : ℕ) :
+  TreeAudit.threshold d ≤ TreeAudit.dimension d ∧ TreeAudit.dimension d ≤ TreeAudit.threshold d + 1
+TreeAudit.binary_form (d n : ℕ) (cap : 2 ^ d ≤ ∑ k ∈ Finset.Icc d n, n.choose k) :
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (i : ℕ) (hi : i < d) (x : TreeAudit.Word (i + 1)),
+        (∀ (k : Fin (n + 1)),
+            f { depth := i, bound := ⋯, word := TreeAudit.parent x } k = true →
+              f { depth := i + 1, bound := hi, word := x } k = true) ∧
+          ∃ k,
+            f { depth := i, bound := ⋯, word := TreeAudit.parent x } k = false ∧
+              f { depth := i + 1, bound := hi, word := x } k = true
+TreeAudit.optimal_slack : IsLeast {c | ∀ (d : ℕ), TreeAudit.dimension d ≤ TreeAudit.threshold d + c} 1
+TreeAudit.alternatives (d : ℕ) :
+  TreeAudit.dimension d = TreeAudit.threshold d ∨ TreeAudit.dimension d = TreeAudit.threshold d + 1
+TreeAudit.sharp_binary_form :
+  IsLeast {c | ∀ (d n : ℕ), 2 ^ d ≤ ∑ k ∈ Finset.Icc d n, n.choose k → TreeAudit.Original.MonotoneEmbedding d (n + c)} 1
+TreeAudit.Snapshot.count : TreeAudit.Snapshot.pending.card = 0
+'TreeAudit.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.threshold_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.optimal_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.original_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.sharp_binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Original.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Original.without_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Original.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Original.no_slack_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.sharp_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Snapshot.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Snapshot.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.T19Range.through58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Fixed60.tree60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Fixed63.tree63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.LastThirteen.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.LastThirteen.exact87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.LastThirteen.exact97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Exhaustion.checked' depends on axioms: [propext, Quot.sound]
+'TreeAudit.Exhaustion.first_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Exhaustion.middle_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Exhaustion.last_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Exhaustion.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.batch_one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.line_one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.large_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]

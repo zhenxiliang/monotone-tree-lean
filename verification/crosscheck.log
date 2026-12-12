@@ -1,0 +1,10 @@
+Archive e3fcc83ff6ebd38986941670b54dc4e4e8eab9a9a528a81ab5d294a88b48107f
+Passed 1351 of 1351 Active 0 Unstarted 0 Failed attempts []
+Source-level project imports 3069 Root sources 1350 Acceptance sources 1346
+Warnings {'unused variable': 77}
+First launch 2026-12-13T00:56:42.149+08:00 Last success 2026-12-13T02:10:02.543+08:00
+Elapsed seconds 4400.394
+Project compiler process seconds 12176.687
+All source files, per-run logs, output checksums, birth times and dependency order verified.
+Acceptance.lean universal statement and transitive axiom evidence passed
+TreeAudit.lean universal statement and transitive axiom evidence passed

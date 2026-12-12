@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-13T02:10:21.267+08:00",
+  "final": true,
+  "archive_sha256": "e3fcc83ff6ebd38986941670b54dc4e4e8eab9a9a528a81ab5d294a88b48107f",
+  "archive_members": 1360,
+  "checked_member_hashes": 1359,
+  "lean_source_count": 1351,
+  "supplement": {
+    "passed": 13,
+    "failure_count": 0,
+    "failed_attempts": [],
+    "warnings": [],
+    "running_at_read": 0,
+    "start": "2026-12-13T00:56:58.492+08:00",
+    "end": "2026-12-13T00:57:14.511+08:00",
+    "sum_seconds": 16.01,
+    "wall_seconds": 16.019,
+    "object_size_bytes": 6959552
+  },
+  "project": {
+    "passed": 1351,
+    "failure_count": 0,
+    "failed_attempts": [],
+    "warnings": [
+      "TreeAudit/Fixed90.lean",
+      "TreeAudit/Fixed93.lean",
+      "TreeAudit/Fixed97.lean",
+      "TreeAudit/Fixed100.lean",
+      "TreeAudit/Fixed107.lean",
+      "TreeAudit/Pages60.lean"
+    ],
+    "running_at_read": 0,
+    "start": "2026-12-13T00:56:42.149+08:00",
+    "end": "2026-12-13T02:10:02.543+08:00",
+    "sum_seconds": 12176.687,
+    "wall_seconds": 4400.394,
+    "object_size_bytes": 478408480
+  },
+  "Acceptance_axioms_checked": 5,
+  "TreeAudit_axioms_checked": 29,
+  "root_message": "TreeAudit: 19008 theorem declarations; transitive axioms [propext, Quot.sound, Classical.choice]",
+  "theorem_declarations": 19008,
+  "warning_counts": {
+    "unused variable `t`": 10,
+    "unused variable `i`": 67
+  },
+  "finished_at": "2026-12-13T02:10:21.930+08:00"
+}

@@ -1,0 +1,9 @@
+import TreeAudit.Cuts215
+import TreeAudit.CommonDone
+namespace TreeAudit.Fixed215
+open TreeAudit.Reverse
+set_option maxHeartbeats 240000000
+set_option maxRecDepth 48000
+theorem row211 : row data initData cuts 211 = true := by decide +kernel
+theorem row212 : row data initData cuts 212 = true := by decide +kernel
+end TreeAudit.Fixed215

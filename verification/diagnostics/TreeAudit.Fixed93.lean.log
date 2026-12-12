@@ -1,0 +1,4 @@
+TreeAudit/Fixed93.lean:246:14: warning: unused variable `t`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+TreeAudit/Fixed93.lean:247:14: warning: unused variable `t`
+note: this linter can be disabled with `set_option linter.unusedVariables false`

@@ -1,0 +1,23 @@
+import TreeAudit.Cuts130
+import TreeAudit.ReverseRows
+namespace TreeAudit.Fixed130
+open TreeAudit.Reverse
+set_option maxHeartbeats 240000000
+set_option maxRecDepth 48000
+theorem row52 : row data initData cuts 52 = true := by decide +kernel
+theorem row53 : row data initData cuts 53 = true := by decide +kernel
+theorem row54 : row data initData cuts 54 = true := by decide +kernel
+theorem row55 : row data initData cuts 55 = true := by decide +kernel
+theorem row56 : row data initData cuts 56 = true := by decide +kernel
+theorem row57 : row data initData cuts 57 = true := by decide +kernel
+theorem row58 : row data initData cuts 58 = true := by decide +kernel
+theorem row59 : row data initData cuts 59 = true := by decide +kernel
+theorem row60 : row data initData cuts 60 = true := by decide +kernel
+theorem row61 : row data initData cuts 61 = true := by decide +kernel
+theorem row62 : row data initData cuts 62 = true := by decide +kernel
+theorem row63 : row data initData cuts 63 = true := by decide +kernel
+theorem row64 : row data initData cuts 64 = true := by decide +kernel
+theorem row65 : row data initData cuts 65 = true := by decide +kernel
+theorem row66 : row data initData cuts 66 = true := by decide +kernel
+theorem row67 : row data initData cuts 67 = true := by decide +kernel
+end TreeAudit.Fixed130

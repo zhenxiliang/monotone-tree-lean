@@ -1,0 +1,23 @@
+def TreeAudit.OneExtra : Prop :=
+∀ (d : ℕ), 0 < d → dimension d ≤ threshold d + 1
+theorem TreeAudit.one_extra : OneExtra :=
+Exhaustion.sufficient
+  (fun d hd h => (T19Range.through58 d hd (Decidable.byContradiction fun a => one_extra._proof_1 d hd h a)).right)
+  Exhaustion.first_proved Exhaustion.middle_proved Exhaustion.last_proved
+TreeAudit.all_depths (d : ℕ) : threshold d ≤ dimension d ∧ dimension d ≤ threshold d + 1
+TreeAudit.binary_form (d n : ℕ) (cap : 2 ^ d ≤ ∑ k ∈ Icc d n, n.choose k) :
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (i : ℕ) (hi : i < d) (x : Word (i + 1)),
+        (∀ (k : Fin (n + 1)),
+            f { depth := i, bound := ⋯, word := parent x } k = true →
+              f { depth := i + 1, bound := hi, word := x } k = true) ∧
+          ∃ k,
+            f { depth := i, bound := ⋯, word := parent x } k = false ∧
+              f { depth := i + 1, bound := hi, word := x } k = true
+TreeAudit.optimal_slack : IsLeast {c | ∀ (d : ℕ), dimension d ≤ threshold d + c} 1
+'TreeAudit.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.optimal_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.sharp_binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,73 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+PASS ListModel.lean 3f68e27a5a5f5084f91bb87bf5ef91087433508510a5b5804cd747737d8b31e3 0.81
+'MO168099.embedding_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.conjecture_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS ListBridge.lean 4b8ed1bf417605fca05c4760147e7abaa23f9103cadd53441a01848cb9cb540c 0.82
+'MO168099.comment_reading_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.complementary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS CommentCheck.lean 50e4884b3ee1e2bdc1ae7cef0ce1b8431d805eaff419b7c939399c4a6b884256 0.8
+'MO168099.registry_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS RegistryCheck.lean 15011a4fda52558e717aae5402de0c8e86c7d27cf6fc7b8b85afc63acf07e3b3 0.73
+PASS RateBase.lean be278eb44e611fa6609d0015b5b3def5f1b947c26c497b877748f49d85316638 1.54
+PASS RateBinomial.lean abe0038d88d849b52d51adfbee700d2420a0c270e9178942f72437ec2bfced6d 1.14
+'MO168099.limit_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS RateLimit.lean b09cc32f34832b4577c59c8979004725a3ce6bfafcc37790f1dcc5216b8b792e 1.44
+'MO168099.sharp_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.limit_for_list_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS Consequences.lean 179a0c973a4f89906e4ffcdf25f12adee65c0ec593f8b93e7cdc8e553abd22c1 1.18
+PASS AuditTools.lean c89ecdabb5e858c2c5fee738f90a64e20d51026d401932df6f4c0b4eecc95c59 0.29
+Checked 141 imported project modules and 8850 declaration entries
+TreeAudit.Fixed60.tree60 reaches 2680 project declarations including all 45 required dependencies
+Main proof axioms [propext, Quot.sound, Classical.choice]
+Raw axiom entries 377, all runtime-only unsafe declarations
+Checked exclusion of 5346 runtime-only helpers from proof dependencies
+All 2363 project theorem entries, including private helpers, use only [propext, Quot.sound, Classical.choice]
+'TreeAudit.Fixed60.tree60' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS Depth60Check.lean 6a461f1ccc3bd762443444cb2717d2414b06839517c8031594cc390da7d26fc1 2.22
+def MO168099.Conditions : ℕ → ℕ → Prop :=
+fun d n =>
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (x : List Bool) (b : Bool) (h : x.length < d),
+        let y := ↑(f ⟨x, ⋯⟩);
+        let z := ↑(f ⟨x ++ [b], ⋯⟩);
+        List.count true y < List.count true z ∧ ∀ (i : ℕ), y[i]? = some true → z[i]? = some true
+def MO168099.Enough : ℕ → ℕ → Prop :=
+fun d n => 2 ^ d ≤ ∑ i ∈ {i ∈ Finset.range (n + 1) | d ≤ i}, n.choose i
+def MO168099.Conjecture : Prop :=
+∀ (d : ℕ), 0 < d → ∃ k n, Least (Enough d) k ∧ Least (Conditions d) n ∧ n ≤ k + 1
+def MO168099.Predicted : ℝ → Prop :=
+fun a =>
+  129381 / 100000 < a ∧
+    a < 129382 / 100000 ∧ a * log a - (a - 1) * log (a - 1) = log 2 ∧ Tendsto (fun d => ↑(dimension d) / ↑d) atTop (𝓝 a)
+MO168099.list_form : Conjecture
+MO168099.set_form : RegistryGoal
+MO168099.exact_rate : ∃! a, Predicted a
+MO168099.list_rate (M : ℕ → ℕ) (minimal : ∀ (d : ℕ), Least (Conditions d) (M d)) :
+  ∃ a, Predicted a ∧ Tendsto (fun d => ↑(M d) / ↑d) atTop (𝓝 a)
+MO168099.sharp_example : Least (Enough 14) 19 ∧ Least (Conditions 14) 20
+'MO168099.list_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.set_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.exact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.list_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO168099.comment_reading_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS FinalComparison.lean 66c4e2a79503b612a0ddfeb8cf32666290966eb354e5f8fe1cd2364946ce3b0e 6.2
+Testing 68 grid depths, 62 batch depths, 128 and 1024 table chunks, and 8 structural theorems
+Checked 1351 imported project modules and 213681 declaration entries
+TreeAudit.one_extra reaches 56342 project declarations including all 1290 required dependencies
+Main proof axioms [propext, Quot.sound, Classical.choice]
+Raw axiom entries 7121, all runtime-only unsafe declarations
+Checked exclusion of 154551 runtime-only helpers from proof dependencies
+All 19227 project theorem entries, including private helpers, use only [propext, Quot.sound, Classical.choice]
+
+PASS TraceAudit.lean 481b27bf4da325e153578f85a6ccaeac7f06222320a501808f271ec32a89905a 3.39
+All supplemental checks passed.

@@ -1,0 +1,13 @@
+SHA-256 e3fcc83ff6ebd38986941670b54dc4e4e8eab9a9a528a81ab5d294a88b48107f
+Boundary pairs (d, threshold) [(0, 0), (1, 2), (2, 3), (14, 19), (56, 74), (57, 76), (58, 77), (59, 78), (60, 79), (286, 372), (287, 374), (288, 375), (289, 376), (496, 644), (499, 648), (500, 649)]
+Grid group sizes [30, 19, 19]
+[57,287): all 68 jumps match, 162 transfers
+[287,500): all 62 jumps match, 151 transfers
+G(17,14) = 834
+G(18,14) = 4048
+G(19,14) = 16664
+Root obstruction 15830 < 16384
+T_2 in C_3: 7 distinct labels and 6 strict edges
+T_7 in C_10: 255 distinct labels and 254 strict edges
+T_14 in C_20: 32767 distinct labels and 32766 strict edges
+All independent checks passed.

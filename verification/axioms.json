@@ -1,0 +1,175 @@
+{
+  "Acceptance": {
+    "TreeAudit.one_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.all_depths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.binary_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.optimal_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.sharp_binary_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "TreeAudit": {
+    "TreeAudit.one_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.all_depths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.threshold_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.optimal_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.original_conjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.binary_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.sharp_binary_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Original.equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Original.without_restrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Original.necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Original.no_slack_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.sharp_fourteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Snapshot.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Snapshot.equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.T19Range.through58": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Fixed60.tree60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Fixed63.tree63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.LastThirteen.all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.LastThirteen.exact87": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.LastThirteen.exact97": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Exhaustion.checked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeAudit.Exhaustion.first_proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Exhaustion.middle_proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Exhaustion.last_proved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.Exhaustion.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.batch_one_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.line_one_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeAudit.large_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+Archive, graph, markers, exact thresholds and jumps passed.
+Independent label and inverse checks passed. [{'depth': 16, 'dimension': 22, 'chunks': 128, 'vertices': 131071, 'leaves': 65536, 'fiber_counts': Counter({2: 32593, 1: 350}), 'extension_gains': Counter({1: 47833, 2: 14161, 3: 3036, 4: 460, 5: 44, 6: 2}), 'widths': {'T': 22, 'edge': 5, 'S': 18, 'J': 17, 'E': 22, 'H': 1, 'Sx': 17, 'Jx': 17}}, {'depth': 19, 'dimension': 26, 'chunks': 1024, 'vertices': 1048575, 'leaves': 524288, 'fiber_counts': Counter({2: 258512, 1: 7264}), 'extension_gains': Counter({1: 366904, 2: 122373, 3: 29161, 4: 5148, 5: 648, 6: 52, 7: 2}), 'widths': {'T': 26, 'edge': 5, 'S': 21, 'J': 20, 'E': 26, 'H': 1, 'Sx': 20, 'Jx': 20}}]
+All batch recipes passed.
+Fixed grids 10 of 68
+Fixed grids 20 of 68
+Fixed grids 30 of 68
+Fixed grids 40 of 68
+Fixed grids 50 of 68
+Fixed grids 60 of 68
+Fixed grids 68 of 68
+{'targets': 9960, 'early': 3783, 'pages': 6177, 'cells': 10366, 'hall_tests': 14573, 'hall_selected': 7372}
+All implemented checks passed. No Lean or archive code executed.

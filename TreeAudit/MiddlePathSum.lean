@@ -1,0 +1,250 @@
+import TreeAudit.MiddlePathEnd
+
+/-! C5, the deterministic sum in (24), before multiplication by group
+length and the common amplification. -/
+namespace TreeAudit.MiddlePathSum
+open TreeAudit.MiddleBands TreeAudit.MiddleEndpoint TreeAudit.MiddlePathScale TreeAudit.MiddlePathEnd Finset
+noncomputable section
+
+def cap (n j B t i e : ℕ) : ℝ :=
+  u n t i * min ((1+D j B/delta)*(1/P)^(i-j))
+    (min (H^(t-i+e)) (1+(1/P)^j/delta))
+
+variable {n d t j B i k : ℕ}
+
+theorem D_pos (j B : ℕ) : 0 ≤ D j B := by
+  unfold D P
+  apply add_nonneg (by positivity)
+  apply sum_nonneg
+  intro i _
+  unfold beta
+  positivity
+
+theorem cap_nonneg (n j B t i e : ℕ) : 0 ≤ cap n j B t i e := by
+  have pd := D_pos j B
+  unfold cap
+  apply mul_nonneg (nonneg _ _ _)
+  unfold delta P H
+  exact le_min (by positivity) (le_min (by positivity) (by positivity))
+
+theorem size_M (_hn : 2450 ≤ n) (hp : P < (d:ℝ)/n) (j : ℕ) :
+    0 < (2*P)^j ∧ (2*P)^j ≤ M n d j := by
+  constructor
+  · unfold P; positivity
+  · exact pow_le_pow_left₀ (by norm_num [P]) (by linarith) _
+
+theorem initial_numeric (h : Safe n j B) (hn : 2450 ≤ n)
+    (hp : P < (d:ℝ)/n) (hm : M n d j * u n t j < 425/10000*n*q^k) :
+    u n t j * (1+D j B/delta) / (1-s/P) < 1/1000 * q^k := by
+  have pd := D_pos j B
+  have hmd := h.start
+  have hpos : 0 < 1-s/P := by norm_num [s,P]
+  have hfac : 0 < (1 + D j B/delta)/(1-s/P) := by
+    exact div_pos (by unfold delta; positivity) hpos
+  have hm0 := size_M hn hp j
+  apply lt_of_mul_lt_mul_left _ hm0.1.le
+  have hw := lt_of_le_of_lt (mul_le_mul_of_nonneg_right hm0.2 (nonneg n t j)) hm
+  have hl := mul_lt_mul_of_pos_right hw hfac
+  have hr := mul_lt_mul_of_pos_right hmd (show 0<q^k by unfold q; positivity)
+  unfold s at *
+  simp only [← mul_div_assoc, div_mul_eq_mul_div] at hl hr
+  calc
+    _ = (2*P)^j*u n t j*((1+D j B/delta)/(1-676/1000/P)) := by ring
+    _ < _ := by
+      rw [mul_div_assoc,mul_div_assoc] at hl
+      exact hl.trans (by
+        convert hr using 1 <;> ring)
+
+theorem initial_sum (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hd : d ≤ t+11) (ht : t ≤ n) (e : ℕ)
+    (hm : M n d j * u n t j < 425/10000*n*q^k) :
+    ∑ i ∈ Ico j (pivot n), cap n j B t i e < 1/1000 * q^k := by
+  have u0 := nonneg n t j
+  have pd := D_pos j B
+  have ps : 0 ≤ s/P := by norm_num [s,P]
+  have p1 : s/P < 1 := by norm_num [s,P]
+  apply lt_of_le_of_lt _ (initial_numeric h hn hp hm)
+  calc
+    _ ≤ ∑ i ∈ Ico j (pivot n), u n t j*(1+D j B/delta)*(s/P)^(i-j) := by
+      apply sum_le_sum
+      intro i hi
+      obtain ⟨hl,hh⟩ := mem_Ico.mp hi
+      calc
+        _ ≤ u n t i * ((1+D j B/delta)*(1/P)^(i-j)) :=
+          mul_le_mul_of_nonneg_left (min_le_left _ _) (nonneg _ _ _)
+        _ ≤ u n t j*s^(i-j) * ((1+D j B/delta)*(1/P)^(i-j)) :=
+          mul_le_mul_of_nonneg_right (geometric hn hp hd ht hh.le hl)
+            (by unfold P delta; positivity)
+        _ = _ := by rw [div_pow,div_pow,one_pow];ring
+    _ ≤ _ := by
+      rw [sum_Ico_eq_sum_range]
+      simp only [Nat.add_sub_cancel_left,← mul_sum]
+      have hsum : ∑ i ∈ range (pivot n-j), (s/P)^i ≤ 1/(1-s/P) := by
+        simpa only [Nat.Ico_zero_eq_range,pow_zero] using
+          geom_sum_Ico_le_of_lt_one ps p1 (m:=0) (n:=pivot n-j)
+      simpa only [mul_one_div] using
+        mul_le_mul_of_nonneg_left hsum
+          (by unfold delta;positivity : 0 ≤ u n t j*(1+D j B/delta))
+
+theorem global_cap (h : Safe n j B) (hn : 2450 ≤ n) :
+    1 + (1/P)^j/delta ≤ (7/100)*(n:ℝ)^2 := by
+  have ls := h.cap_real
+  have hn' : (2450:ℝ) ≤ n := by exact_mod_cast hn
+  have sq := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2450) hn' 2
+  unfold delta at *
+  linarith only [ls,sq]
+
+theorem middle_sum (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hd : d ≤ t+11) (ht : t ≤ n) (hg : Z*n ≤ (n:ℝ)-t) (e : ℕ)
+    (hm : M n d j * u n t j < 425/10000*n*q^k) :
+    ∑ i ∈ Ico (pivot n) (t-9), cap n j B t i e ≤ 1/20000 := by
+  have hnum := initial_numeric h hn hp hm
+  have up := nonneg n t j
+  have dp := D_pos j B
+  have ui : u n t j ≤ 1 := by
+    have pq : q^k ≤ 1 := pow_le_one₀ (by norm_num [q]) (by norm_num [q])
+    rw [div_lt_iff₀ (by norm_num [s,P] : 0<1-s/P)] at hnum
+    unfold s P delta at hnum
+    linarith only [hnum,pq,mul_nonneg up dp]
+  have hlow := h.fits
+  have hi : j ≤ pivot n ∧ 10 ≤ t := by
+    have hr : 77*n < 100*d := by
+      have hnn : (0:ℝ) < n := by exact_mod_cast (show 0<n by omega)
+      have hh := (lt_div_iff₀ hnn).mp hp
+      unfold P at hh
+      exact_mod_cast (show (77:ℝ)*n < 100*d by linarith)
+    unfold pivot;omega
+  have bound (i : ℕ) (hit : i ∈ Ico (pivot n) (t-9)) :
+      cap n j B t i e ≤ 1/20000/(n:ℝ) := by
+    obtain ⟨hl,hu⟩ := mem_Ico.mp hit
+    have m := max_index hl (show i ≤ t-10 by omega) (Nat.sub_le _ _) ht
+    have h1 : u n t (pivot n) ≤ s^(pivot n-j) :=
+      (geometric hn hp hd ht (le_refl _) hi.1).trans
+        (mul_le_of_le_one_left (by unfold s;positivity) ui)
+    have h2 : u n t (t-10) ≤ 11*(20/(Z*n))^10 := by
+      convert terminal_u hn hg (by decide : 1≤10) hi.2 ht using 1; norm_num
+    have hm' : (7/100)*(n:ℝ)^3 * u n t i ≤ 1/20000 := by
+      apply (mul_le_mul_of_nonneg_left (m.trans (max_le_max h1 h2)) (by positivity)).trans
+      rw [mul_max_of_nonneg _ _ (by positivity)]
+      exact max_le (left h hn).le (right hn).le
+    have aux : cap n j B t i e ≤ u n t i * ((7/100)*(n:ℝ)^2) :=
+      mul_le_mul_of_nonneg_left ((min_le_right _ _).trans
+        ((min_le_right _ _).trans (global_cap h hn))) (nonneg _ _ _)
+    refine aux.trans ((le_div_iff₀ (by exact_mod_cast (show 0<n by omega) : (0:ℝ)<n)).mpr ?_)
+    linarith only [hm']
+  have cn : (Ico (pivot n) (t-9)).card ≤ n := by rw [Nat.card_Ico];omega
+  apply (sum_le_card_nsmul _ _ _ bound).trans
+  rw [nsmul_eq_mul]
+  have h0 : (0:ℝ) < n := by exact_mod_cast (show 0<n by omega)
+  exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr cn) (by positivity)).trans
+    (le_of_eq (mul_div_cancel₀ _ h0.ne'))
+
+
+theorem terminal_sum (hn : 2450 ≤ n) (ht : 10 ≤ t) (htn : t ≤ n)
+    (hg : Z*n ≤ (n:ℝ)-t) (j B e : ℕ) :
+    ∑ i ∈ Ico (t-9) t, cap n j B t i e ≤ 8380/1000000 * H^e := by
+  calc
+    _ ≤ ∑ i ∈ Ico (t-9) t, price (t-i)*H^e := by
+      refine sum_le_sum fun i hi => ?_
+      obtain ⟨hl,hu⟩ := mem_Ico.mp hi
+      have h := term_price hn hg (by omega : 1≤t-i) (Nat.sub_le t i) htn e
+      rw [Nat.sub_sub_self hu.le] at h
+      exact (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans (min_le_left _ _))
+        (nonneg _ _ _)).trans h
+    _ ≤ _ := by
+      rw [← sum_mul, sum_Ico_reflect price _ (by omega : t ≤ t+1)]
+      rw [show t+1-t=1 by omega,show t+1-(t-9)=10 by omega]
+      exact mul_le_mul_of_nonneg_right price_total.le (by unfold H;positivity)
+
+/-- The central estimate, before shifting earlier targets to d−11. -/
+theorem late_sum (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hd : d ≤ t+11) (ht : t ≤ n) (hg : Z*n ≤ (n:ℝ)-t) (e : ℕ)
+    (hm : M n d j * u n t j < 425/10000*n*q^k) :
+    ∑ i ∈ Ico j t, cap n j B t i e <
+      1/1000*q^k+1/20000+8380/1000000*H^e := by
+  have hn' : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
+  have hdp := (lt_div_iff₀ hn').mp hp
+  unfold P at hdp
+  have hr : 77*n < 100*d := by
+    exact_mod_cast (show (77:ℝ)*n < 100*d by linarith)
+  have hb := h.fits
+  have hj : j ≤ pivot n := by unfold pivot;omega
+  have hi : pivot n ≤ t-9 := by unfold pivot;omega
+  rw [← sum_Ico_consecutive _ (hj.trans hi) (Nat.sub_le _ _),
+      ← sum_Ico_consecutive _ hj hi]
+  exact add_lt_add_of_lt_of_le (add_lt_add_of_lt_of_le
+    (initial_sum h hn hp hd ht e hm) (middle_sum h hn hp hd ht hg e hm))
+    (terminal_sum hn (by omega) ht hg j B e)
+
+/-- The same total estimate for a specific late target t=d-1-k. -/
+theorem last (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hdn : d ≤ n) (hg : Z*n ≤ (n:ℝ)-d)
+    (hR : (2:ℝ)^d/(n.choose d:ℝ) < 328/1000) (e : ℕ) (hk : k ≤ 10) :
+    ∑ i ∈ Ico j (d-1-k), cap n j B (d-1-k) i e <
+      1/1000*q^k+1/20000+8380/1000000*H^e := by
+  have hm := last_eleven h hn hp hdn hR k hk
+  have ht : (((d-1-k:ℕ)):ℝ) ≤ d := by exact_mod_cast (show d-1-k ≤ d by omega)
+  exact late_sum h hn hp (by omega) (by omega) (by linarith only [hg,ht]) e hm
+
+/-- Translation (t,i) ↦ (t+a,i+a) keeps the lag and can only increase the cap. -/
+theorem shift_cap (hi : i < t) (ht : t+a ≤ n) (j B e : ℕ) :
+    cap n j B t i e ≤ cap n j B (t+a) (i+a) e := by
+  have pd := D_pos j B
+  have hs : t+a-(i+a) = t-i := by omega
+  have hs' : t+a+1-(i+a) = t+1-i := by omega
+  unfold cap u
+  rw [hs,hs']
+  have hcn : (0:ℝ) < ((n-(i+a)).choose (t-i):ℝ) :=
+    by exact_mod_cast Nat.choose_pos (show t-i ≤ n-(i+a) by omega)
+  apply mul_le_mul
+  · exact div_le_div_of_nonneg_left (by positivity) hcn
+      (Nat.cast_le.mpr (Nat.choose_le_choose _ (by omega)))
+  · exact min_le_min (mul_le_mul_of_nonneg_left
+      (pow_le_pow_right₀ (show (1:ℝ) ≤ 1/P by norm_num [P]) (show i-j ≤ i+a-j by omega))
+      (by unfold delta;positivity)) le_rfl
+  · unfold delta P H
+    exact le_min (by positivity) (le_min (by positivity) (by positivity))
+  · positivity
+
+theorem shift_sum (_hj : j ≤ t) (hl : t ≤ k) (hn : k ≤ n) (B e : ℕ) :
+    ∑ i ∈ Ico j t, cap n j B t i e ≤ ∑ i ∈ Ico j k, cap n j B k i e := by
+  let a := k-t
+  have hk : t+a=k := by unfold a;omega
+  calc
+    _ ≤ ∑ i ∈ Ico j t, cap n j B k (a+i) e := by
+      apply sum_le_sum
+      intro i hi
+      have hh := shift_cap (mem_Ico.mp hi).2 (show t+a ≤ n by omega) j B e
+      rwa [hk,add_comm i a] at hh
+    _ = ∑ i ∈ Ico (j+a) k, cap n j B k i e := by
+      simpa only [hk] using sum_Ico_add (fun i => cap n j B k i e) j t a
+    _ ≤ _ := by
+      apply sum_le_sum_of_subset_of_nonneg _ (fun i _ _ => cap_nonneg _ _ _ _ _ _)
+      exact Ico_subset_Ico (by omega) le_rfl
+
+theorem early (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hdn : d ≤ n) (hg : Z*n ≤ (n:ℝ)-d)
+    (hR : (2:ℝ)^d/(n.choose d:ℝ) < 328/1000) (hj : j ≤ t) (ht : t ≤ d-11) :
+    ∑ i ∈ Ico j t, cap n j B t i 0 < 845/100000 := by
+  have h1 := last (k:=10) h hn hp hdn hg hR 0 le_rfl
+  rw [show d-1-10=d-11 by omega] at h1
+  exact (shift_sum hj ht (by omega : d-11 ≤ n) B 0).trans_lt
+    (h1.trans_le (by norm_num [q,H]))
+
+theorem grouped (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hdn : d ≤ n) (hg : Z*n ≤ (n:ℝ)-d)
+    (hR : (2:ℝ)^d/(n.choose d:ℝ) < 328/1000) (hk : k ≤ 9) :
+    ∑ i ∈ Ico j (d-1-k), cap n j B (d-1-k) i 1 < 955/100000 + 1/1000*q^k := by
+  apply (last h hn hp hdn hg hR 1 (by omega : k ≤ 10)).trans_le
+  rw [pow_one]; unfold H; linarith
+
+theorem final (h : Safe n j B) (hn : 2450 ≤ n) (hp : P < (d:ℝ)/n)
+    (hdn : d ≤ n) (hg : Z*n ≤ (n:ℝ)-d)
+    (hR : (2:ℝ)^d/(n.choose d:ℝ) < 328/1000) :
+    ∑ i ∈ Ico j (d-1), cap n j B (d-1) i 0 < 945/100000 := by
+  have hl := last (k:=0) h hn hp hdn hg hR 0 (by decide)
+  simpa only [Nat.sub_zero] using (hl.trans_le (by norm_num : (1:ℝ)/1000*q^0+
+    1/20000+8380/1000000*H^0 ≤ 945/100000))
+
+end
+end TreeAudit.MiddlePathSum
