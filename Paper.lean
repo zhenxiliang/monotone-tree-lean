@@ -5,7 +5,10 @@ import FinalComparison
 /-!
 # 完全二叉树单调嵌入布尔格的一维上界
 ## A sharp one-coordinate bound for complete binary trees
-甄喜亮、胡涵 · 2026-12-13
+GPT、甄喜亮、胡涵 · 2026-12-13
+
+GPT is the AI system credited for assistance with the mathematics,
+formalization, writing and automated checks.
 
 This file collects the conclusions of the paper in reading order.
 The proofs in TreeAudit and the independent list and set formulations in

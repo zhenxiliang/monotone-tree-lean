@@ -3,6 +3,7 @@ message: "Please cite the accompanying preprint and identify the commit used for
 type: software
 title: "完全二叉树单调嵌入布尔格的一维上界 — Lean 4 形式化证明"
 authors:
+  - name: "GPT"
   - family-names: "甄"
     given-names: "喜亮"
   - family-names: "胡"
@@ -19,6 +20,7 @@ preferred-citation:
   type: unpublished
   title: "完全二叉树单调嵌入布尔格的一维上界"
   authors:
+    - name: "GPT"
     - family-names: "甄"
       given-names: "喜亮"
     - family-names: "胡"

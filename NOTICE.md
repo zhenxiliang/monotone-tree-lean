@@ -1,6 +1,6 @@
 # 署名、来源与许可范围
 
-**甄喜亮、胡涵**　《完全二叉树单调嵌入布尔格的一维上界》及配套 Lean 4 证明，2026 年 12 月 13 日预印本。
+**GPT、甄喜亮、胡涵**　《完全二叉树单调嵌入布尔格的一维上界》及配套 Lean 4 证明，2026 年 12 月 13 日预印本。
 
 Required Notice: Copyright (c) 2026 甄喜亮、胡涵
 
@@ -15,8 +15,8 @@ Required Notice: Copyright (c) 2026 甄喜亮、胡涵
 - 问题由 **domotorp** 在 [MathOverflow 168099](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube) 提出。本文依据 2015 年 1 月 26 日修订的正文独立表述。原帖已指出叶计数下界、深度 14 的障碍及约 1.29 的预测。原文和讨论归原作者，适用[平台许可规则](https://mathoverflow.net/help/licensing)。
 - 集合表述另参照 [Left to Solve 的 MO 168099 条目](https://lefttosolve.com/p/mo-168099)。相关研究列于[论文](paper/proof-zh.pdf)的参考文献。
 - 编译使用 [Lean 4.19.0](https://github.com/leanprover/lean4/tree/v4.19.0) 与 [Mathlib](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b)。依赖版本见 [Lake 清单](lake-manifest.json)。仓库不打包依赖库的源码或编译产物。第三方软件、字体及许可文本保留各自条款。
-- 项目使用生成式 AI 辅助推导、撰写、实现与自动复核。这里的独立复编及检查为技术验证。论文尚未经独立人类同行评审，作者未在此声明发表优先权。
+- GPT 为参与推导、撰写、形式化实现与自动复核的人工智能系统。署名顺序与版权声明分别列示。这里的独立复编及检查为技术验证。论文尚未经独立人类同行评审，作者未在此声明发表优先权。
 
 ## Attribution and scope
 
-Credit 甄喜亮 and 胡涵 in this order. The paper studies domotorp’s edited MathOverflow question linked above. The software and the manuscript have separate terms listed in [LICENSE](LICENSE). PolyForm expressly permits use by the organizations named in its *Noncommercial Organizations* section. The authors claim no exclusive rights in mathematical facts or independent proofs. Third-party works retain their own terms. Generative AI assisted with research, writing, formalization and automated checks.
+Credit GPT, 甄喜亮 and 胡涵 in this order. GPT is the AI system used in this work. The paper studies domotorp’s edited MathOverflow question linked above. The software and the manuscript have separate terms listed in [LICENSE](LICENSE). PolyForm expressly permits use by the organizations named in its *Noncommercial Organizations* section. The authors claim no exclusive rights in mathematical facts or independent proofs. Third-party works retain their own terms.

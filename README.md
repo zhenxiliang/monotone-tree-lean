@@ -1,6 +1,6 @@
 # 完全二叉树单调嵌入布尔格的一维上界
 
-**甄喜亮、胡涵**　·　研究预印本　·　2026 年 12 月 13 日　·　[English](README.en.md)
+**GPT、甄喜亮、胡涵**　·　研究预印本　·　2026 年 12 月 13 日　·　[English](README.en.md)
 
 [阅读论文 PDF](paper/proof-zh.pdf)　·　[LaTeX 源稿](paper/proof-zh.tex)　·　[Lean 论文入口](Paper.lean)　·　[逐节对照](paper/Lean.md)　·　[复核方法与记录](verification/README.md)
 
@@ -84,7 +84,7 @@ lake env python3 tools/verify.py --full
 
 ## 版本、引用与使用
 
-本仓库将 2026 年 12 月 13 日的论文与同日通过独立重编的主项目配套发布。原 Lean 包版本为 `0.7.1`。新增的 `Paper.lean` 及其编译记录单列。研究、行文、形式化和自动检查有生成式 AI 参与。该稿尚未经独立人类同行评审，未主张全球优先权。
+本仓库将 2026 年 12 月 13 日的论文与同日通过独立重编的主项目配套发布。原 Lean 包版本为 `0.7.1`。新增的 `Paper.lean` 及其编译记录单列。GPT 为参与数学推导、撰写、形式化和自动检查的人工智能系统。该稿尚未经独立人类同行评审，未主张全球优先权。
 
 引用请使用 [CITATION.cff](CITATION.cff) 或 [BibTeX](paper/citation.bib)。复现实验请同时注明 Git 提交。
 

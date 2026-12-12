@@ -1,6 +1,6 @@
 # A Sharp One-Coordinate Bound for Monotone Embeddings of Complete Binary Trees in the Boolean Lattice
 
-**甄喜亮 · 胡涵**　|　Preprint, 13 December 2026　|　[中文](README.md)
+**GPT · 甄喜亮 · 胡涵**　|　Preprint, 13 December 2026　|　[中文](README.md)
 
 [Paper in Chinese with English abstract](paper/proof-zh.pdf) · [LaTeX](paper/proof-zh.tex) · [Lean statements](Paper.lean) · [Proof map in Chinese](paper/Lean.md) · [Verification records](verification/README.md)
 
@@ -75,6 +75,6 @@ The smoke test only compiles eleven modules. The full command rebuilds 1,351 cor
 
 ## Citation and terms
 
-The preprint and the accompanying Lean sources are dated 13 December 2026. The core package version is `0.7.1`. Cite the [preprint](paper/citation.bib) and record the commit used for verification. [CITATION.cff](CITATION.cff) provides machine-readable metadata. Generative AI assisted with research, writing, implementation and automated review. The preprint has not undergone independent human peer review. No priority claim is made here.
+The preprint and the accompanying Lean sources are dated 13 December 2026. The core package version is `0.7.1`. Cite the [preprint](paper/citation.bib) and record the commit used for verification. [CITATION.cff](CITATION.cff) provides machine-readable metadata. GPT is the AI system credited for assisting with research, writing, formalization and automated review. The preprint has not undergone independent human peer review. No priority claim is made here.
 
 The original software is available under [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt). The manuscript and documentation are under [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt). See [LICENSE](LICENSE) and [NOTICE](NOTICE.md) for scope, expressly permitted organizational uses and attribution.

@@ -70,7 +70,7 @@ lake env lean -s65536 Paper.lean
 
 ## 4　重新排版论文
 
-[中文手稿](../paper/proof-zh.tex) 是单个自含的 TeX 文件，文献表已嵌入。可使用带 XeCJK 的 XeLaTeX 连续运行两遍，或用 Tectonic 自动处理交叉引用。
+[中文手稿](../paper/proof-zh.tex) 是单个自含的 TeX 文件，文献表已嵌入。需要 xeCJK、newtxmath、titlesec、booktabs、needspace、fancyhdr 等宏包。使用 Tectonic 可自动处理交叉引用，也可使用 XeLaTeX 编译至交叉引用稳定。
 
 ```sh
 cd paper
@@ -83,4 +83,4 @@ xelatex -halt-on-error proof-zh.tex
 xelatex -halt-on-error proof-zh.tex
 ```
 
-随附 [PDF](../paper/proof-zh.pdf) 使用 Tectonic 排版，共 34 页。源码优先使用宋体与黑体，缺少相应系统字体时使用 Fandol 字体。排版环境不同可能改变分页。正文以章节、公式编号和模块名定位证明。
+随附 [PDF](../paper/proof-zh.pdf) 使用 Tectonic 排版，共 28 页。采用 A4 单栏版式，中文正文为五号宋体，标题为黑体，英文为 Times New Roman，公式使用 NewTX Math。系统字体不可用时，中文使用 Fandol，英文使用 TeX Gyre Termes。排版环境不同可能改变分页。正文以章节、公式编号和模块名定位证明。

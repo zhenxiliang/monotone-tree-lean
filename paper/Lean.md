@@ -1,6 +1,6 @@
 # 论文与 Lean 证明对照
 
-**甄喜亮、胡涵**　·　[论文 PDF](proof-zh.pdf)　·　[源码](proof-zh.tex)　·　[Lean 入口](../Paper.lean)　·　[复编步骤](../verification/README.md)
+**GPT、甄喜亮、胡涵**　·　[论文 PDF](proof-zh.pdf)　·　[源码](proof-zh.tex)　·　[Lean 入口](../Paper.lean)　·　[复编步骤](../verification/README.md)
 
 [Paper.lean](../Paper.lean) 将论文的两条定理、几个特例和等价表述按阅读顺序列出。要审查核心上界，可以直接从 [AllDepths.lean](../TreeAudit/AllDepths.lean) 的 `one_extra` 进入，再向前追到 [Exhaustion.lean](../TreeAudit/Exhaustion.lean) 的 `sufficient`。后者列出合并全称命题仍需的有限条件。
 
@@ -32,11 +32,11 @@
 | 章节 | 深度 | 从这里进入 |
 | --- | --- | --- |
 | §2 | 1–56 | [RootPair.compress](../TreeAudit/RootPair.lean) 把扩展表接入后段树。[BlockSound](../TreeAudit/BlockSound.lean) 说明分块检查的可靠性。[T16Range](../TreeAudit/T16Range.lean) 与 [T19Range](../TreeAudit/T19Range.lean) 合并小树 |
-| §3，A1–A15 | 57–286 内的 68 个跳点 | [Rounding](../TreeAudit/Rounding.lean)、[Hall](../TreeAudit/Hall.lean)、[GridVerify](../TreeAudit/GridVerify.lean)。例子可从 [Proved70](../TreeAudit/Proved70.lean) 回读 [Fixed70](../TreeAudit/Fixed70.lean) 和 [Init70](../TreeAudit/Init70.lean) |
+| §3.1–3.15 | 57–286 内的 68 个跳点 | [Rounding](../TreeAudit/Rounding.lean)、[Hall](../TreeAudit/Hall.lean)、[GridVerify](../TreeAudit/GridVerify.lean)。例子可从 [Proved70](../TreeAudit/Proved70.lean) 回读 [Fixed70](../TreeAudit/Fixed70.lean) 和 [Init70](../TreeAudit/Init70.lean) |
 | §4 | 上一行中的 60、63 | [TauCoupling](../TreeAudit/TauCoupling.lean)、[TauJensen](../TreeAudit/TauJensen.lean)、[TauVerify](../TreeAudit/TauVerify.lean)。深度 60 另用 [MomentNeighbors](../TreeAudit/MomentNeighbors.lean)、[Terminal60](../TreeAudit/Terminal60.lean)。结论见 [Proved60](../TreeAudit/Proved60.lean)、[Proved63](../TreeAudit/Proved63.lean) |
 | §5 | 287–499 内的 62 个跳点 | [BatchSelection](../TreeAudit/BatchSelection.lean) 选取证书，[BatchDepth](../TreeAudit/BatchDepth.lean) 导出上界，[PeakCoverage](../TreeAudit/PeakCoverage.lean) 检查覆盖 |
 | §5.3–5.4 | 500–12,699 | [500–699](../TreeAudit/LineDepth.lean)、[700–1,009](../TreeAudit/CompactDepth.lean)、[1,010–1,899](../TreeAudit/LowerDepth.lean)、[1,900–12,699](../TreeAudit/MiddleDepth.lean) |
-| §6，C1–C8 | $d\ge 12700$ | [Bands](../TreeAudit/Bands.lean) 选参数，[LongFees](../TreeAudit/LongFees.lean) 给出末层在内的费用界，[LongSuccess](../TreeAudit/LongSuccess.lean) 核验预算，[LargeDepth](../TreeAudit/LargeDepth.lean) 得到统一嵌入 |
+| §6.1–6.8 | $d\ge 12700$ | [Bands](../TreeAudit/Bands.lean) 选参数，[LongFees](../TreeAudit/LongFees.lean) 给出末层在内的费用界，[LongSuccess](../TreeAudit/LongSuccess.lean) 核验预算，[LargeDepth](../TreeAudit/LargeDepth.lean) 得到统一嵌入 |
 
 [FirstGroup](../TreeAudit/FirstGroup.lean)、[MiddleGroup](../TreeAudit/MiddleGroup.lean)、[LastGroup](../TreeAudit/LastGroup.lean) 汇集 30、19、19 个定深度证明。[Coverage.sweep](../TreeAudit/Coverage.lean) 与 [Exhaustion.checked](../TreeAudit/Exhaustion.lean) 检查区间中每个需要直接证明的深度。附录 A 给出两张完整清单。
 
