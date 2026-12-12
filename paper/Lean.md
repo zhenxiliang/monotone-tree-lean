@@ -4,6 +4,16 @@
 
 [Paper.lean](../Paper.lean) 将论文的两条定理、几个特例和等价表述按阅读顺序列出。要审查核心上界，可以直接从 [AllDepths.lean](../TreeAudit/AllDepths.lean) 的 `one_extra` 进入，再向前追到 [Exhaustion.lean](../TreeAudit/Exhaustion.lean) 的 `sufficient`。后者列出合并全称命题仍需的有限条件。
 
+## 原题与结论
+
+[原帖](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube)中的加一维猜想对应下表第一行。第二行给出这一维确有必要的例子。最后一行把原帖的近似比例写成可验证的极限及误差界。
+
+| 数学问题 | 论文的回答 | [Paper.lean](../Paper.lean) 中的定理 |
+| --- | --- | --- |
+| 叶子计数下界再加一维，能否容纳满足全部约束的整棵树？ | 对任意深度都足够 | `original_question`、`dimension_bounds` |
+| 能否对所有深度都省掉这一维？ | 深度 14 的叶计数下界为 19，实际需要 20 | `sharp_example`、`optimal_constant` |
+| $D(d)/d$ 是否趋于约 1.29 的常数？ | 趋于熵方程在 $(1,2)$ 中的唯一根，介于 1.29381 与 1.29382 之间 | `unique_root`、`asymptotic_constant`、`remainder` |
+
 ## 1　模型与定理
 
 | 论文记号或陈述 | Lean 中的对象 | 检查重点 |

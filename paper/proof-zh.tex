@@ -76,25 +76,27 @@
 \vspace{4mm}
 \noindent{\color{teal}\rule{\linewidth}{.7pt}}\par
 \partitle{摘要}
-设 $D(d)$ 为将深度 $d$ 的完全二叉树单调嵌入布尔格所需的最小维数。沿每条边，子集须严格增大，但可以一次增加多个元素。由叶子的个数与重量得到下界 $N(d)$。我们证明对所有 $d\ge0$ 有
+本文证明了 domotorp 在 \href{https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube}{MathOverflow 第 168099 号问题}中提出的猜想，即完全二叉树单调嵌入布尔格时，叶子计数下界再加一维总是足够的。设 $D(d)$ 为给深度 $d$ 的整棵树赋予互不相同的集合标签、使每条父子边上集合严格增大所需的最小维数。令 $N(d)$ 为至少有 $2^d$ 个大小不小于 $d$ 的子集所需的最小维数。我们证明对所有 $d\ge0$ 有
 \[
    \boxed{\quad N(d)\le D(d)\le N(d)+1.\quad}
 \]
-深度 $14$ 说明常数 $1$ 不能减小。证明将子树限制、带扩展的有限树、分数匹配与依赖取整结合，利用非负乘积势控制过载，并对末层使用集合族的下影估计。有限证书由 Lean 内核核验。进一步得到 $D(d)/d$ 的极限位于 $(1.29381,1.29382)$。
+计数只考虑叶子，却能将满足全部父子关系和全树单射条件所需的维数确定到两个相邻整数。深度 $14$ 时，$N(14)=19$ 而 $D(14)=20$，故常数 $1$ 最优。我们还将原帖中 $D(d)\approx1.29d$ 的预测精确化，证明 $D(d)=\alpha d+O(\log d)$，其中 $1.29381<\alpha<1.29382$。证明结合子树限制、扩展表、分数匹配、依赖取整与下影估计，形式化证明和有限证书均由 Lean~4 内核核验。
 
 \partitle{关键词}
 布尔格；完全二叉树；单调嵌入；依赖取整；Kruskal--Katona 定理
 
 \bigskip
 \noindent{\sffamily\bfseries\color{teal}Abstract}\quad
+We prove the conjecture of domotorp in MathOverflow question 168099
+that one coordinate beyond the leaf-counting bound always suffices.
 Let $D(d)$ be the least dimension of a Boolean lattice admitting an injective
 labelling of the complete binary tree of depth $d$ that increases strictly
-along every edge. The leaf count gives a lower bound $N(d)$. We prove
-$N(d)\le D(d)\le N(d)+1$ for every $d$. The additive constant is sharp
-at depth $14$. The proof combines subtree restriction, finite extension
-tables, dependent rounding and shadow estimates. We also determine the
-asymptotic ratio $D(d)/d$. The accompanying Lean~4 development includes
-kernel-checked certificates for the finite cases.
+along every edge. Let $N(d)$ be the least $n$ for which at least $2^d$ subsets
+of an $n$-element set have size at least $d$. We prove
+$N(d)\le D(d)\le N(d)+1$ for every $d\ge0$. The bound is sharp at depth $14$.
+We also determine the growth rate predicted in the original question by showing that
+$D(d)=\alpha d+O(\log d)$ with $1.29381<\alpha<1.29382$.
+The proofs and finite certificates are formalized in Lean~4.
 
 \vfill
 \noindent{\small\color{navy}本文给出计算机辅助证明的数学推导与证书接口。文稿和软件在 AI 辅助下完成。主定理和补充极限证明已在 Lean 中通过，尚未经独立人类同行评审。\par}
@@ -103,6 +105,10 @@ kernel-checked certificates for the finite cases.
 
 \clearpage\fhead{1\quad / \quad 问题与主要结果}
 \titleline{1\quad 问题与主要结果}\label{intro}
+\partitle{原问题}
+2014 年，domotorp 在 MathOverflow 提出完全二叉树的单调嵌入问题 \cite{mo}。本文采用 2015 年 1 月修订的题面。定理 \ref{main} 回答其中关于计数下界的猜想，定理 \ref{rate} 确定最小维数随树深度增长的比例。
+
+\partitle{模型}
 记 $T_d=\bigcup_{i=0}^d\{0,1\}^i$，根为空串。每个 $|x|<d$ 的顶点有孩子 $x0$ 与 $x1$。记 $[n]=\{1,\ldots,n\}$，$D(d)$ 为存在单射
 \[
  f:T_d\longrightarrow 2^{[n]},\qquad f(x)\subsetneq f(xb)\quad
@@ -116,7 +122,7 @@ kernel-checked certificates for the finite cases.
  G(n,d)=\sum_{i=d}^n\binom ni,\qquad
  N(d)=\min\{n\in\mathbb N:G(n,d)\ge2^d\}.
 \]
-$G(n,d)$ 在 $n<d$ 时为零。把标签取补集后，同一计数写成 $\sum_{i=0}^{n-d}\binom ni$。这与原题修订后的正文一致 \cite{mo}。
+$G(n,d)$ 在 $n<d$ 时为零。把标签取补集后，同一计数写成 $\sum_{i=0}^{n-d}\binom ni$。原帖已给出计数下界，并指出深度 $14$ 至少需要 $20$ 维。
 
 \begin{theorem}\label{main}
 每个 $d\ge0$ 均满足 $N(d)\le D(d)\le N(d)+1$。最小的统一加法常数为 $1$。
@@ -133,7 +139,10 @@ $G(n,d)$ 在 $n<d$ 时为零。把标签取补集后，同一计数写成 $\sum_
 存在唯一的 $\alpha\in(1,2)$ 使
 $\alpha\log\alpha-(\alpha-1)\log(\alpha-1)=\log 2$。有 $1.29381<\alpha<1.29382$，且 $D(d)=\alpha d+O(\log d)$。
 \end{theorem}
-这里及下文 $\log$ 为自然对数。定理 \ref{main} 将最小维数限定在两个相邻整数中。逐个深度判定取哪一个，或要求像之间的汉明距离恰为一，属于不同的问题 \cite{oriented}。
+这里及下文 $\log$ 为自然对数。
+
+\partitle{意义与范围}
+$N(d)$ 只计算能容纳多少个叶标签，完全忽略了 $2^d-1$ 个内部顶点和每条边的包含关系。定理 \ref{main} 表明，无论树有多深，满足这些约束所需的额外坐标都不超过一个。深度 $2$ 时 $D(2)=N(2)=3$，而 $D(14)=N(14)+1=20$。本文未给出对所有 $d$ 判定何时需要这一维的准则，也未处理每条边恰好增加一个元素的相邻嵌入问题 \cite{oriented}。
 
 \clearpage\subline{1.1\quad 证明路线与阅读索引}
 \partitle{为什么只要验证某些深度}
