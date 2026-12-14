@@ -4,6 +4,8 @@
 
 [论文 PDF](paper/proof-zh.pdf)　·　[LaTeX 源稿](paper/proof-zh.tex)　·　[Lean 主定理](Paper.lean)　·　[论文与证明对照](paper/Lean.md)　·　[复现指南](verification/README.md)
 
+**商业使用须事先取得授权。** [申请商业授权](COMMERCIAL.md)　·　[非商业使用条款](LICENSE)
+
 给一棵完全二叉树的每个顶点分配一个二进制串，所有串等长且互不相同。从父节点走到孩子时，已有的 1 必须保留，还要把至少一个 0 变成 1。**一棵深度为 $d$ 的树，最少需要多少位？**
 
 2014 年，domotorp 在 [MathOverflow 第 168099 号问题](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube)中提出了一个猜想。先只看叶子，算出容纳所有叶子至少需要多少位。在这个下界上再加一位，是否一定能给整棵树编码？

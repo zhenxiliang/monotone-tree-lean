@@ -20,3 +20,5 @@ Required Notice: Copyright (c) 2026 甄喜亮、胡涵
 ## Attribution and scope
 
 Credit GPT, 甄喜亮 and 胡涵 in this order. GPT is the AI system used in this work. The paper studies domotorp’s edited MathOverflow question linked above. The software and the manuscript have separate terms listed in [LICENSE](LICENSE). PolyForm expressly permits use by the organizations named in its *Noncommercial Organizations* section. The authors claim no exclusive rights in mathematical facts or independent proofs. Third-party works retain their own terms.
+
+[商业授权申请 / Commercial licensing](COMMERCIAL.md)

@@ -4,6 +4,8 @@
 
 [Paper in Chinese](paper/proof-zh.pdf) · [LaTeX](paper/proof-zh.tex) · [Lean theorems](Paper.lean) · [Proof map](paper/Lean.md) · [Verification](verification/README.md)
 
+**Commercial use requires prior authorization.** [Request a commercial license](COMMERCIAL.md) · [Noncommercial terms](LICENSE)
+
 Give every vertex of a complete binary tree a distinct binary string of the same length. Each step from parent to child must preserve all existing ones and turn at least one zero into a one. **How many bits does a tree of depth $d$ need?**
 
 In 2014, domotorp asked on [MathOverflow 168099](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube) whether one extra bit beyond the lower bound obtained by counting leaf labels always suffices for the entire tree.
