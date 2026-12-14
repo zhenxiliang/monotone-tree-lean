@@ -4,6 +4,8 @@
 
 [Paper in Chinese with English abstract](paper/proof-zh.pdf) · [LaTeX](paper/proof-zh.tex) · [Lean statements](Paper.lean) · [Proof map in Chinese](paper/Lean.md) · [Verification records](verification/README.md)
 
+> Internal review copy. The bound leaves two candidate values at each depth. It does not identify the exact minimum at every depth. See the [review process](CONTRIBUTING.md) and [verification notes](verification/README.md).
+
 ## Which conjecture does this prove?
 
 We prove the conjecture in [domotorp’s MathOverflow question 168099](https://mathoverflow.net/questions/168099/monotone-embedding-of-complete-binary-tree-in-hypercube) that **one coordinate beyond the leaf-counting lower bound always suffices** for a monotone embedding of the entire complete binary tree. The question was posted in 2014 and revised in January 2015. We also make its prediction of roughly 1.29 coordinates per level precise by determining the limiting ratio.

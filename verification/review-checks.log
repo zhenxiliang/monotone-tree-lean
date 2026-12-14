@@ -1,0 +1,32 @@
+Matched 1,351 source files, 12 supplements, Paper.lean, build receipts and import order.
+Source and receipt check only. Lean was not run.
+Boundary pairs (d, threshold) [(0, 0), (1, 2), (2, 3), (14, 19), (56, 74), (57, 76), (58, 77), (59, 78), (60, 79), (286, 372), (287, 374), (288, 375), (289, 376), (496, 644), (499, 648), (500, 649)]
+Grid group sizes [30, 19, 19]
+[57,287): all 68 jumps match, 162 transfers
+[287,500): all 62 jumps match, 151 transfers
+Appendix A agrees with both Lean lists and the independently computed jumps.
+G(17,14) = 834
+G(18,14) = 4048
+G(19,14) = 16664
+Root obstruction 15830 < 16384
+T_2 in C_3: 7 distinct labels and 6 strict edges
+T_7 in C_10: 255 distinct labels and 254 strict edges
+T_14 in C_20: 32767 distinct labels and 32766 strict edges
+All independent checks passed.
+Source graph, thresholds and jumps passed.
+Table 16 131071 vertices verified
+Table 19 1048575 vertices verified
+All batch recipes passed.
+Fixed grids 10 of 68
+Fixed grids 20 of 68
+Fixed grids 30 of 68
+Fixed grids 40 of 68
+Fixed grids 50 of 68
+Fixed grids 60 of 68
+Fixed grids 68 of 68
+{'targets': 9960, 'early': 3783, 'pages': 6177, 'cells': 10366, 'hall_tests': 14573, 'hall_selected': 7372}
+Independent integer checks passed. Lean was not invoked.
+Rejected modified input: Exhaustion
+Rejected modified input: T16Checks
+Rejected modified input: Numbers60
+Rejected modified input: BatchPeak289
