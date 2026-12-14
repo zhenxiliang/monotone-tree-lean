@@ -63,7 +63,7 @@ N(d)\le D(d)\le N(d)+1.
 \alpha\log\alpha-(\alpha-1)\log(\alpha-1)=\log 2.
 ```
 
-则 $D(d)=\alpha d+O(\log d)$。特别地，当深度趋于无穷时，$D(d)/d$ 趋于 $\alpha$。[显式误差界](supplement/RateLimit.lean)对每个正深度都成立。
+则 $D(d)=\alpha d+O(\log d)$。随着树的深度增加，最小位数与深度之比趋于 $\alpha$。[显式误差界](supplement/RateLimit.lean)对每个正深度都成立。
 
 哪些深度恰好需要多用一位，仍缺少一般判据。若要求每条边恰好只改变一位，则是另一个嵌入问题。
 
